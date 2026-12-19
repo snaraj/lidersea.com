@@ -393,8 +393,11 @@ conscious edits, never fights:
   in `internal/ratings/types.go` so a data file can never introduce an
   outbound destination nobody reviewed. The full procedure is in the
   `internal/ratings` package doc.
-- Small UI assets, when they arrive, live under documented categories with
-  size ceilings derived from this repository's own measurements. Heavy media
+- Small UI assets live under documented categories with size ceilings derived
+  from this repository's own measurements. The owner-provided official logo in
+  `frontend/src/branding/` is governed by `docs/branding.md`: unchanged artwork,
+  one exact digest-bound PNG, and a separate 72 KiB allowance that cannot
+  increase the 136 KiB non-branding bundle cap. Heavy media
   (portfolio video, high-resolution photography, audio) never enters git, the
   bundle, the embed, the image, or a ConfigMap/Secret — it belongs to
   dedicated platform storage. The SERVING half already exists as

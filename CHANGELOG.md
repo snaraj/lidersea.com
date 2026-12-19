@@ -7,6 +7,17 @@ Git, image, and GitHub Release tags use the exact plain `vX.Y.Z` form.
 
 ## [Unreleased]
 
+## [0.1.51] - 2026-12-18
+
+### Fixed
+
+- Restore the owner-provided official yellow logo and lettering in both the interactive header and no-JavaScript fallback, including when portfolio media is disabled.
+- Preserve the artwork unchanged and its proportions across reading themes and phone layouts, with a compact accessible call action.
+
+### Added
+
+- Document first-party branding provenance and a digest-bound 72 KiB logo allowance; the existing non-branding bundle, individual asset and shell caps remain unchanged.
+
 ## [0.1.50] - 2026-12-18
 
 ### Security

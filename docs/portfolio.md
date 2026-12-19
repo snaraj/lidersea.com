@@ -104,8 +104,10 @@ policy, edge/account evidence, signature and admission checks remain required.
 
 ## Measured build budgets
 
-The portfolio adds a new surface, so its budgets are derived from the finished
-build rather than the old placeholder. The static shell’s 2 KiB cap and App’s
+The portfolio introduction in 0.1.50 added a new surface, so its budgets below
+were derived from that finished build rather than the old placeholder. The
+subsequent official-logo correction keeps these non-branding caps; its separate
+exact-artwork allowance and current measurements are in [Branding](branding.md). The static shell’s 2 KiB cap and App’s
 9,600-byte source cap remain unchanged. New components and catalog metadata each
 have explicit source caps, and the local-origin guard now visits every browser
 source file.

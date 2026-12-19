@@ -1,15 +1,13 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import Portfolio from './Portfolio.svelte';
+  import logo from './branding/lidersea-logo.png';
 
   /*
     Theme switching, client side. The origin already decided the theme for
-    this document and stamped it on the root element, so this component
-    never sets a theme at load: it READS the stamp, and only a visitor's
-    click changes anything. That ordering is what keeps the first paint
-    correct — there is no scripted correction to flash — and it keeps the
-    origin free of cookie state, because the browser writes the preference
-    the next navigation will be answered with.
+    this document. Read that stamp at load; only a visitor's click changes
+    it. The browser writes the preference for the next navigation, preserving
+    first paint and keeping the origin free of cookie state.
   */
   const themeAttribute = 'data-theme';
   const themeCookie = 'lidersea_theme';
@@ -155,8 +153,8 @@
 <a class="skip-link" href="#work">Skip to work</a>
 <div class="shell">
   <header class="chrome">
-    <a class="brand" href="#page-title" aria-label="LIDER SEA home">LIDER SEA</a>
-    <a class="header-call quiet-button" href="tel:+14109824033">410-982-4033</a>
+    <a class="brand" href="#page-title" aria-label="LIDER SEA home"><img src={logo} alt="LIDER SEA" width="657" height="73" /></a>
+    <a class="header-call quiet-button" href="tel:+14109824033" aria-label="Call LIDER SEA at 410-982-4033"><span class="phone-number">410-982-4033</span><span class="phone-label">Call</span></a>
     <div class="theme-menu" bind:this={menu}>
       <button
         type="button"

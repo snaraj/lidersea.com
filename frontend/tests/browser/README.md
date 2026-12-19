@@ -25,3 +25,9 @@ Run the existing repository smoke command after building the frontend and Go
 binary, with `LIDERSEA_SMOKE_BINARY` set to that binary. Use the pinned driver and
 its matching engines. A missing engine is an environment failure, never a reason
 to skip an assertion or substitute another browser revision.
+
+The branding lane uses the real embedded official PNG, not a synthetic media
+fixture. It verifies its digest and proportions, all reading themes, media-off
+availability, and matching no-JavaScript/hydrated header geometry at 320 and
+390 pixels. The Go suite separately proves the real default media-disabled
+configuration serves the same asset.

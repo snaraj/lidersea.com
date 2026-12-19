@@ -61,6 +61,7 @@
   --content-max: 90rem;
   --rail-size: 15rem;
   --thumbnail-size: 4.5rem;
+  --brand-width: 20rem;
   --font-size-small: 0.8125rem;
   --font-size-label: 0.75rem;
   --font-size-heading: 2rem;
@@ -498,7 +499,10 @@ main, section, div, aside, form, label { min-inline-size: 0; }
 section { scroll-margin-block-start: var(--space-lg); }
 .shell { max-inline-size: var(--content-max); margin-inline: auto; row-gap: var(--space-lg); }
 .chrome { gap: var(--space-sm); border-block-end: var(--border-hairline) solid var(--edge); }
-.brand { margin-inline-end: auto; display: inline-flex; align-items: center; min-block-size: var(--tap-target); font-size: 1.625rem; font-weight: 800; letter-spacing: -0.055em; text-decoration: none; color: var(--ink); }
+.brand { margin-inline-end: auto; display: inline-flex; align-items: center; flex: 0 1 var(--brand-width); inline-size: var(--brand-width); min-inline-size: 0; min-block-size: var(--tap-target); }
+.brand img { inline-size: 100%; block-size: auto; }
+.header-call, .theme-menu, .theme-reserve { flex-shrink: 0; }
+.phone-label { display: none; }
 .button, .quiet-button, .filters button { display: inline-flex; align-items: center; justify-content: center; min-block-size: var(--tap-target); min-inline-size: var(--tap-target); padding: var(--space-xs) var(--space-sm); border: var(--border-hairline) solid var(--edge); border-radius: var(--space-2xs); background: var(--raised); color: var(--ink); font-size: var(--font-size-control); line-height: 1.4; font-weight: 500; text-decoration: none; }
 .button { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
 .button:hover, .quiet-button:hover { text-decoration: underline; }
@@ -601,8 +605,8 @@ address span { color: var(--ink-muted); font-size: var(--font-size-label); }
   .gallery-pagination { font-size: var(--font-size-small); }
   .gallery-pagination .quiet-button { padding-inline: var(--space-xs); }
 }
+@media (max-width: 40rem) { .phone-number { display: none; } .phone-label { display: inline; } }
 @media (max-width: 25rem) {
-  .brand { font-size: 1.375rem; }
   .chrome { gap: var(--space-xs); }
   .header-call { padding-inline: var(--space-xs); }
   .project-caption { padding: var(--space-xs); }

@@ -40,7 +40,14 @@ trap 'rm -rf -- "${download_root}"' EXIT
 fetch_verify() {
   local url="$1" sha="$2" out="$3"
   curl --proto '=https' --tlsv1.2 -sSfL "${url}" -o "${out}"
-  printf '%s  %s\n' "${sha}" "${out}" | sha256sum -c - >/dev/null
+  if ! printf '%s  %s\n' "${sha}" "${out}" | sha256sum -c - >/dev/null; then
+    local actual bytes
+    actual="$(sha256sum "${out}" | awk '{print $1}')"
+    bytes="$(wc -c < "${out}")"
+    printf 'archive checksum verification failed\nsource: %s\nexpected SHA-256: %s\nactual SHA-256: %s\nbytes: %s\n' \
+      "${url}" "${sha}" "${actual}" "${bytes}" >&2
+    exit 1
+  fi
 }
 
 if [ "${tool_set}" = media ]; then

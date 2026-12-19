@@ -4,7 +4,9 @@ import { readFileSync } from 'node:fs';
 // The shipped binary serves tiny synthetic media via smoke-server.mjs. These
 // are interaction/geometry tests, not photographic or source-integrity proof.
 const catalog = JSON.parse(readFileSync(new URL('../../src/portfolio.json', import.meta.url), 'utf8'));
-const gallery = (page) => page.getByRole('dialog');
+// Native close hides the accessible role before its queued close event unmounts.
+// Observe the actual component node so teardown assertions await DOM removal.
+const gallery = (page) => page.locator('dialog.gallery-dialog');
 
 test.beforeEach(async ({ page }) => { await page.goto('/'); });
 

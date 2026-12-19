@@ -13,6 +13,7 @@ Git, image, and GitHub Release tags use the exact plain `vX.Y.Z` form.
 
 - Restore the owner-provided official yellow logo and lettering in both the interactive header and no-JavaScript fallback, including when portfolio media is disabled.
 - Preserve the artwork unchanged and its proportions across reading themes and phone layouts, with a compact accessible call action.
+- Let the page grid and header shrink at narrow widths so the logo, call link and appearance control stay within the viewport without overlapping.
 
 ### Added
 

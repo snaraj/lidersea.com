@@ -20,6 +20,11 @@ media flag, external storage and PVC. The home link retains a 44-pixel target;
 the image keeps its 657:73 proportions, and narrow headers display “Call” while
 the accessible name retains the business and phone number.
 
+The page grid uses a zero-minimum column and the header has no intrinsic
+minimum width, so the preferred logo size can shrink beside the fixed contact
+and appearance controls. Browser checks require each control to stay within
+the viewport, avoid overlap and receive pointer events at its center.
+
 ## Bounded embedded asset category
 
 The existing 136 KiB (139,264-byte) bundle cap continues to bound all
@@ -30,9 +35,9 @@ unhashed, renamed or duplicated branding is refused. The combined maximum is
 208 KiB (212,992 bytes); the individual asset cap remains 112 KiB and the served
 HTML shell cap remains 2 KiB. The source caps also remain unchanged.
 
-The pinned Node/npm build measures 201,574 embedded bytes: 128,550 non-branding
+The pinned Node/npm build measures 201,628 embedded bytes: 128,604 non-branding
 bytes plus the unchanged 73,024-byte logo. Its largest asset is the 107,421-byte
-JavaScript bundle; CSS is 19,046 bytes, built HTML is 1,869 bytes, and the hidden
+JavaScript bundle; CSS is 19,100 bytes, built HTML is 1,869 bytes, and the hidden
 placeholder is 214 bytes. The PNG consumes 99.0% of its narrow allowance; it
 does not supply extra headroom to application code.
 

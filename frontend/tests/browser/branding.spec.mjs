@@ -12,11 +12,17 @@ async function readBrand(page) {
     const style = getComputedStyle(img);
     const box = img.getBoundingClientRect();
     const link = img.closest('a').getBoundingClientRect();
+    const controls = [...document.querySelectorAll('.brand, .header-call, .theme-menu__trigger')].map((control) => {
+      const bounds = control.getBoundingClientRect();
+      const hit = document.elementFromPoint(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2);
+      return { name: control.className, left: bounds.left, right: bounds.right,
+        receivesPointer: control === hit || control.contains(hit) };
+    });
     return { src: img.currentSrc, naturalWidth: img.naturalWidth, naturalHeight: img.naturalHeight,
       x: box.x, y: box.y, width: box.width, height: box.height, targetHeight: link.height,
       filter: style.filter, blend: style.mixBlendMode, opacity: style.opacity,
       clip: style.clipPath, transform: style.transform, fit: style.objectFit,
-      scrollWidth: document.scrollingElement.scrollWidth, viewport: document.documentElement.clientWidth };
+      controls, scrollWidth: document.scrollingElement.scrollWidth, viewport: document.documentElement.clientWidth };
   });
   expect(new URL(geometry.src).pathname).toMatch(/^\/assets\/lidersea-logo-[A-Za-z0-9_-]{8,}\.png$/);
   expect(geometry.naturalHeight).toBe(73);
@@ -24,6 +30,13 @@ async function readBrand(page) {
   expect(geometry.width).toBeGreaterThanOrEqual(160);
   expect(geometry.targetHeight).toBeGreaterThanOrEqual(44);
   expect(geometry.scrollWidth).toBeLessThanOrEqual(geometry.viewport);
+  for (const [index, control] of geometry.controls.entries()) {
+    expect(control.left, `${control.name} starts outside the viewport`).toBeGreaterThanOrEqual(0);
+    expect(control.right, `${control.name} ends outside the viewport`).toBeLessThanOrEqual(geometry.viewport);
+    expect(control.receivesPointer, `${control.name} is covered by another control`).toBe(true);
+    if (index > 0) expect(control.left, `${control.name} overlaps its previous control`)
+      .toBeGreaterThanOrEqual(geometry.controls[index - 1].right);
+  }
   expect([geometry.filter, geometry.blend, geometry.opacity, geometry.clip, geometry.transform, geometry.fit])
     .toEqual(['none', 'normal', '1', 'none', 'none', 'fill']);
   return geometry;

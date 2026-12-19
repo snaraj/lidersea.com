@@ -178,6 +178,8 @@ body,
    get the exact answer. */
 .shell {
   display: grid;
+  /* A preferred logo width must not become the page's min-content width. */
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto 1fr auto;
   min-block-size: 100%;
   padding-inline-start: max(var(--space-md), env(safe-area-inset-left));
@@ -196,6 +198,7 @@ body,
    mounted one, so the switcher appearing at hydration shifts nothing. */
 .chrome {
   display: flex;
+  min-inline-size: 0;
   align-items: center;
   justify-content: flex-end;
   min-block-size: var(--chrome-block-size);

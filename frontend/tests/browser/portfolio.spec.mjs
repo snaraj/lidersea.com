@@ -75,7 +75,7 @@ test('gallery context reaches a validated email handoff without storing or sendi
   await page.getByLabel('Your name', { exact: true }).fill('Fixture visitor');
   await page.getByLabel('Email', { exact: true }).fill('visitor@example.test');
   await page.getByLabel('Project location', { exact: true }).fill('Fixture marina');
-  await page.getByLabel('Type of work', { exact: true }).selectOption('Fiberglass repair');
+  await page.getByRole('combobox', { name: 'Type of work', exact: true }).selectOption('Fiberglass repair');
   await page.getByLabel('Tell us about the job', { exact: true }).fill('Fixture deck repair & refinishing.');
   await page.getByRole('button', { name: 'Prepare email', exact: true }).click();
   const link = page.getByRole('link', { name: 'Open email app', exact: true });

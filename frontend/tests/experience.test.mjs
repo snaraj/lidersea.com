@@ -423,7 +423,7 @@ test('static and hydrated shells preserve the same accessible identity', () => {
   assert.match(component, /<Portfolio\s*\/>/);
   const heading = sources['Portfolio.svelte'].match(/<h1 id="page-title">([\s\S]*?)<\/h1>/);
   assert.ok(heading, 'the mounted portfolio must supply the main landmark label');
-  assert.ok(heading[1].replace(/<[^>]*>/g, '').trim(), 'the landmark label cannot be empty');
+  assert.ok(heading[1].split(/<[^>]*>/).some((part) => part.trim().length > 0), 'the landmark label cannot be empty');
 });
 
 // The remote-origin ban (requirement 1) used to be spelled as "no // bytes

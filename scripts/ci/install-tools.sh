@@ -60,7 +60,7 @@ if [ "${tool_set}" = media ]; then
   done
   fetch_verify "https://ffmpeg.org/releases/ffmpeg-${FFMPEG_VERSION}.tar.xz" \
     "${FFMPEG_SHA256}" "${download_root}/ffmpeg.tar.xz"
-  fetch_verify "https://zlib.net/fossils/zlib-${ZLIB_VERSION}.tar.gz" \
+  fetch_verify "https://github.com/madler/zlib/releases/download/v${ZLIB_VERSION}/zlib-${ZLIB_VERSION}.tar.gz" \
     "${ZLIB_SHA256}" "${download_root}/zlib.tar.gz"
   fetch_verify "https://storage.googleapis.com/downloads.webmproject.org/releases/webp/libwebp-${WEBP_VERSION}-linux-x86-64.tar.gz" \
     "${WEBP_SHA256}" "${download_root}/webp.tar.gz"

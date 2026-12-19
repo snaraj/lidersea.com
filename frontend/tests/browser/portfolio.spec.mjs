@@ -8,9 +8,8 @@ const catalog = JSON.parse(readFileSync(new URL('../../src/portfolio.json', impo
 // Observe the actual component node so teardown assertions await DOM removal.
 const gallery = (page) => page.locator('dialog.gallery-dialog');
 
-test.beforeEach(async ({ page }) => { await page.goto('/'); });
-
 test('every work type filters the actual grouped cards and more work stays reachable', async ({ page }) => {
+  await page.goto('/');
   await expect(page.locator('.project-card')).toHaveCount(9);
   await page.getByRole('button', { name: 'View more work', exact: true }).click();
   await expect(page.locator('.project-card')).toHaveCount(catalog.projects.length);
@@ -27,6 +26,7 @@ test('every work type filters the actual grouped cards and more work stays reach
 });
 
 test('a gallery shows full photos, contains keyboard focus and returns to its clicked tile', async ({ page }) => {
+  await page.goto('/');
   const project = catalog.projects[0];
   const tile = page.locator(`[data-project="${project.id}"]`);
   await tile.click();
@@ -44,6 +44,7 @@ test('a gallery shows full photos, contains keyboard focus and returns to its cl
 });
 
 test('videos are selectable before the photo strip and stop on native dialog close', async ({ page }) => {
+  await page.goto('/');
   const project = catalog.projects.find((item) => item.videos.length);
   await page.locator(`[data-project="${project.id}"]`).click();
   const switcher = gallery(page).getByRole('button', { name: 'Video 1', exact: true });
@@ -64,6 +65,7 @@ test('videos are selectable before the photo strip and stop on native dialog clo
 });
 
 test('gallery context reaches a validated email handoff without storing or sending visitor details', async ({ page }) => {
+  await page.goto('/');
   const requests = [];
   page.on('request', (request) => requests.push({ method: request.method(), url: request.url(), body: request.postData() }));
   const project = catalog.projects[0];
@@ -100,6 +102,7 @@ test('gallery context reaches a validated email handoff without storing or sendi
 });
 
 test('gallery controls fit a 320px screen and have usable touch and text sizes', async ({ page }) => {
+  await page.goto('/');
   await page.setViewportSize({ width: 320, height: 720 });
   await page.locator('.project-card').first().click();
   const bounds = await gallery(page).evaluate((dialog) => {
@@ -113,10 +116,13 @@ test('gallery controls fit a 320px screen and have usable touch and text sizes',
   for (const control of bounds.controls) { expect(control.height).toBeGreaterThanOrEqual(44); expect(control.font).toBeGreaterThanOrEqual(16); }
 });
 
-test('disabled or unknown server capability keeps contact usable without requesting media', async ({ page, baseURL }) => {
-  // The Go suite proves the actual disabled stamp; this route changes only
-  // its value to exercise the frontend's fail-closed handling of both values.
-  for (const capability of ['disabled', 'unknown']) {
+// Each capability case starts with Playwright's fresh blank page. Register the
+// response override and capture before the first navigation, so lazy requests
+// from an earlier enabled document cannot contaminate the zero-request proof.
+for (const capability of ['disabled', 'unknown']) {
+  test(`${capability} server capability keeps contact usable without requesting media`, async ({ page, baseURL }) => {
+    // The Go suite proves the actual disabled stamp; this route changes only
+    // its value to exercise the frontend's fail-closed handling of both values.
     await page.route(`${baseURL}/`, async (route) => {
       const response = await route.fetch();
       const body = (await response.text()).replace('data-portfolio-media="enabled"', `data-portfolio-media="${capability}"`);
@@ -124,16 +130,13 @@ test('disabled or unknown server capability keeps contact usable without request
       await route.fulfill({ response, body });
     });
     const media = [];
-    const capture = (request) => { if (request.url().includes('/media/immutable/')) media.push(request.url()); };
-    page.on('request', capture);
-    await page.reload();
+    page.on('request', (request) => { if (request.url().includes('/media/immutable/')) media.push(request.url()); });
+    await page.goto('/');
     await expect(page.locator('.media-unavailable')).toBeVisible();
     await expect(page.locator('.project-card')).toHaveCount(0);
     await expect(page.getByRole('button', { name: 'Prepare email', exact: true })).toBeVisible();
     expect(await page.locator('a[href="tel:+14109824033"]').count()).toBeGreaterThan(0);
     expect(await page.locator('a[href="tel:+15618762198"]').count()).toBeGreaterThan(0);
     expect(media).toEqual([]);
-    page.off('request', capture);
-    await page.unroute(`${baseURL}/`);
-  }
-});
+  });
+}

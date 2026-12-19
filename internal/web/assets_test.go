@@ -215,12 +215,12 @@ const (
 	// included. It is the first byte a visitor waits on.
 	shellBudget = 2 * 1024
 	// The portfolio is a new surface: grouped catalog, gallery and quote
-	// builder replace the placeholder. The measured largest asset is 107200
-	// bytes; 112 KiB leaves 6.5% room. No photograph or video is
+	// builder replace the placeholder. The measured largest asset is 107421
+	// bytes; 112 KiB leaves 6.3% room. No photograph or video is
 	// embedded. The shell's unchanged 2 KiB cap above is retained.
 	assetBudget = 112 * 1024
-	// The measured embedded bundle is 128151 bytes. 136 KiB leaves 8.0%
-	// working room, replacing the placeholder's 64 KiB cap for this feature.
+	// The original 136 KiB portfolio cap continues to bound every non-branding
+	// byte. Only brandingAllowance's exact approved PNG receives extra room.
 	bundleBudget = 136 * 1024
 )
 
@@ -283,8 +283,12 @@ func TestBundleStaysInsideItsPerformanceBudget(t *testing.T) {
 	}); err != nil {
 		t.Fatalf("walk embedded frontend: %v", err)
 	}
-	if total > bundleBudget {
-		t.Errorf("embedded bundle is %d bytes, over its %d-byte budget", total, bundleBudget)
+	branding, err := brandingAllowance(assets)
+	if err != nil {
+		t.Fatal(err)
 	}
-	t.Logf("embedded bundle: %d bytes against a %d-byte budget", total, bundleBudget)
+	if total-branding > bundleBudget {
+		t.Errorf("non-branding bundle is %d bytes, over its %d-byte budget", total-branding, bundleBudget)
+	}
+	t.Logf("embedded bundle: %d bytes (%d non-branding against %d; %d exact branding against %d)", total, total-branding, bundleBudget, branding, brandingBudget)
 }

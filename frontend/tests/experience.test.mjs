@@ -925,6 +925,16 @@ test('the static shell reserves the chrome the mounted shell fills', () => {
   assert.match(styles, /min-block-size:\s*var\(--chrome-block-size\)/);
 });
 
+test('the page grid and header can shrink below the logo preferred width', () => {
+  const effectiveBase = (selector) => new Map(declarationBlocks(styles)
+    .filter((block) => block.atRules.length === 0 && block.selector === selector)
+    .flatMap((block) => declarations(block.body).map(({ property, value }) => [property, value])));
+  // An auto-minimum grid column expanded the 320px page to 448px. The
+  // zero-minimum track and item let the logo's existing flex-shrink work.
+  assert.equal(effectiveBase('.shell').get('grid-template-columns'), 'minmax(0, 1fr)');
+  assert.equal(effectiveBase('.chrome').get('min-inline-size'), '0');
+});
+
 // The ratings strip. Every byte of it is our own markup: no third-party
 // script, widget, iframe, or image is involved, which is precisely why the
 // site's CSP can stay as strict as it is. The values arrive as data from

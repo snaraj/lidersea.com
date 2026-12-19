@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import test from 'node:test';
 
 const [fallback, component, styles, themeSource] = await Promise.all([
@@ -9,7 +9,21 @@ const [fallback, component, styles, themeSource] = await Promise.all([
   readFile(new URL('../../internal/theme/types.go', import.meta.url), 'utf8'),
 ]);
 
-const sources = { fallback, component, styles };
+// New portfolio components and generated metadata must not sit outside the
+// local-origin guard merely because the original shell lived in App.svelte.
+const additionalSources = {};
+async function collectSources(directory, prefix = '') {
+  for (const entry of await readdir(directory, { withFileTypes: true })) {
+    const name = prefix + entry.name;
+    const location = new URL(entry.name + (entry.isDirectory() ? '/' : ''), directory);
+    if (entry.isDirectory()) await collectSources(location, name + '/');
+    else if (/\.(svelte|css|ts|json)$/.test(entry.name) && !['App.svelte', 'styles.css'].includes(name)) {
+      additionalSources[name] = await readFile(location, 'utf8');
+    }
+  }
+}
+await collectSources(new URL('../src/', import.meta.url));
+const sources = { fallback, component, styles, ...additionalSources };
 
 // Comments explain the rules and sometimes have to name the very patterns
 // those rules ban, so every source-fact assertion reads the code alone.
@@ -191,7 +205,21 @@ const stampedThemes = catalogThemes.filter((theme) => themeBlockPattern(theme).t
 // exists. The real working room is 297 bytes, which is deliberately NOT
 // answered with a third raise in the same pull request — a cap that moves
 // every time the surface under it grows measures nothing.
-const sourceByteBudgets = { fallback: 1800, component: 9600, styles: 13600 };
+const sourceByteBudgets = {
+  // The portfolio adds filters, gallery, contact rail and quote states to the
+  // stylesheet. The old 13,600-byte cap measured the placeholder; measured
+  // portfolio CSS is 26,074 bytes, below this 27,648-byte cap (5.7% room).
+  // Unchanged shell/component caps remain fixed. New sources are individually
+  // bounded instead of escaping the original App-only budget.
+  fallback: 1800, component: 9600, styles: 27648,
+  'Gallery.svelte': 4608,
+  'Portfolio.svelte': 5120,
+  'Quote.svelte': 4096,
+  'quote.ts': 1792,
+  'portfolio.json': 65536,
+  'main.ts': 512,
+  'vite-env.d.ts': 128,
+};
 
 // Every declaration block in the stylesheet, as { selector, body } pairs.
 // The parser is deliberately small: this stylesheet is hand-written, flat,
@@ -391,7 +419,11 @@ test('static and hydrated shells preserve the same accessible identity', () => {
   assert.match(component, /<svelte:head>/);
   assert.match(component, /name="description"/);
   assert.match(component, /<main aria-labelledby="page-title">/);
-  assert.match(component, /<h1 id="page-title">[^<]+<\/h1>/);
+  assert.match(component, /import Portfolio from '\.\/Portfolio\.svelte'/);
+  assert.match(component, /<Portfolio\s*\/>/);
+  const heading = sources['Portfolio.svelte'].match(/<h1 id="page-title">([\s\S]*?)<\/h1>/);
+  assert.ok(heading, 'the mounted portfolio must supply the main landmark label');
+  assert.ok(heading[1].replace(/<[^>]*>/g, '').trim(), 'the landmark label cannot be empty');
 });
 
 // The remote-origin ban (requirement 1) used to be spelled as "no // bytes
@@ -422,6 +454,8 @@ test('initial source remains local and viewport-responsive', () => {
 });
 
 test('source stays inside its size budget', () => {
+  assert.deepEqual(Object.keys(sources).sort(), Object.keys(sourceByteBudgets).sort(),
+    'each browser source needs an explicit measured budget');
   for (const [name, cap] of Object.entries(sourceByteBudgets)) {
     const size = Buffer.byteLength(sources[name], 'utf8');
     assert.ok(size <= cap, `${name} is ${size} bytes, over its ${cap}-byte budget`);
@@ -881,7 +915,11 @@ test('the appearance menu is a dismissible disclosure, not a colour-only control
 // The chrome exists in BOTH shells so the switcher's arrival at hydration
 // replaces reserved space instead of pushing the page down.
 test('the static shell reserves the chrome the mounted shell fills', () => {
-  assert.match(fallback, /<header class="chrome"><\/header>/);
+  const header = fallback.match(/<header class="chrome">([\s\S]*?)<\/header>/);
+  assert.ok(header, 'the static shell must retain its header');
+  assert.match(header[1], /class="brand"/);
+  assert.match(header[1], /href="tel:\+14109824033"/);
+  assert.match(header[1], /class="theme-reserve" aria-hidden="true"/);
   assert.match(component, /<header class="chrome">/);
   assert.match(styles, /--chrome-block-size:/);
   assert.match(styles, /min-block-size:\s*var\(--chrome-block-size\)/);

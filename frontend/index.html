@@ -2,36 +2,18 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="color-scheme" content="dark light" />
-    <title>lidersea.com</title>
+    <title>LIDER SEA · Fiberglass, painting &amp; custom work</title>
   </head>
   <body>
     <div id="app">
       <div class="shell">
-        <!--
-          The chrome is present but empty in the static shell: it reserves
-          exactly the space the mounted theme switcher occupies, so
-          hydration adds a control without moving anything below it. The
-          switcher itself needs script to write a preference, so the static
-          shell honestly shows none.
-        -->
-        <header class="chrome"></header>
+        <header class="chrome"><a class="brand" href="#static-page-title">LIDER SEA</a><a class="quiet-button" href="tel:+14109824033">410-982-4033</a><span class="theme-reserve" aria-hidden="true"></span></header>
         <main aria-labelledby="static-page-title" data-static-fallback>
-          <div class="message">
-            <h1 id="static-page-title">Hello World!</h1>
-            <p>Website coming soon!</p>
-          </div>
+          <section class="profile"><div class="profile-copy"><p class="eyebrow">Family-owned marine craftsmanship</p><h1 id="static-page-title">Fiberglass. Paint. Custom.</h1></div><a class="button" href="mailto:Lidersea@gmail.com">Email about your project</a><p class="profile-location">Maryland’s Eastern Shore · Mid-Atlantic · Florida</p></section>
+          <div class="feed-layout"><section class="media-unavailable" id="work"><h2>Tell us about your project.</h2><p>For work photos and a quote, call or email LIDER SEA. Include your boat, the work and your location.</p><address><a href="tel:+14109824033"><span>Maryland &amp; Mid-Atlantic</span>410-982-4033</a><a href="tel:+15618762198"><span>Florida</span>561-876-2198</a><a href="mailto:Lidersea@gmail.com">Lidersea@gmail.com</a></address><noscript><p>The interactive galleries and email builder need JavaScript. You can contact us directly above.</p></noscript></section></div>
         </main>
-        <!--
-          The ratings strip is reserved here for the same reason as the
-          chrome: its band occupies its final height before any data
-          arrives, so the strip filling in moves nothing. A shell without
-          script shows no ratings and claims none.
-        -->
         <footer class="ratings" data-ratings-state="static"></footer>
       </div>
     </div>

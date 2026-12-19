@@ -18,7 +18,7 @@ the owner. In order:
    verify remote facts directly (`gh pr view`, `git ls-remote`).
 3. Verify identity and tooling: `gh auth status` shows the owner's
    account; commits carry the noreply identity per "Commit identity
-   mechanics"; know CI's pinned toolchain (Go 1.26.10, Node 24.22.1,
+   mechanics"; know CI's pinned toolchain (Go 1.26.12, Node 24.22.1,
    npm 11.19.1 — the gate verifies these exactly).
 4. Survey the live state yourself: `gh issue list`, `gh pr list` —
    including the open-agent-PR count against the PR budget below.
@@ -78,9 +78,10 @@ while `internal/media` above is this repository's own Go pipeline. Heavy media
 still never enters git, the bundle, the embed, the image, or a
 ConfigMap/Secret.
 
-The current hello-world shell is temporary placeholder content headed for
-the real site, and the test suite is built so that growth is a conscious
-edit, never a fight (see Sanctioned evolution).
+The portfolio shell presents reviewed business media and a local email quote
+builder. Its generated metadata is text-only; the original media and prepared
+immutable files remain outside this repository. Growth stays a conscious edit
+with measured budgets (see Sanctioned evolution).
 
 ## Requirements
 
@@ -399,8 +400,10 @@ conscious edits, never fights:
   dedicated platform storage. The SERVING half already exists as
   `internal/media` and is the owner decision this line used to defer; what
   stays an owner decision is turning it on, which needs the storage the
-  env-gated media directory would point at. The chart declares no media
-  volume today, so the shipped deployment serves no media at all.
+  env-gated media directory points at. The chart now offers an opt-in,
+  read-only reference to the exact platform-owned `lidersea-com-media` claim;
+  it provisions no storage and keeps media disabled by default. Activation
+  still requires the reviewed platform storage and promotion boundaries.
 - CSP changes happen in lockstep: `securityHeaders` in
   `internal/server/server.go`, `testsupport.SiteContentSecurityPolicy`,
   and every pinned test value move in the same commit.
@@ -909,9 +912,10 @@ included; it is the same battery CI enforces:
     # because `break` succeeded, so it swallows the failure it just stopped on.
     rc=0; for s in test_release_contract test_dependabot_contract \
                    test_chart_render_census test_subcommand_callers \
-                   test_workflow_integrity test_commit_identity; do \
+                   test_workflow_integrity test_commit_identity test_chart_media; do \
       python3 -I -B -m unittest discover -s scripts/ci -p "$s.py" || rc=1; \
     done; test "${rc}" -eq 0
+    python3 -I -B -m unittest discover -s scripts/media -p 'test_*.py'
     docker build .                              # Dockerfile/build-input changes
     gitleaks git --no-banner --redact --max-target-megabytes=2 .
     gitleaks dir --no-banner --redact .
@@ -1011,7 +1015,7 @@ is required rather than defaulted:
   `scripts/ci/ci_gate_allowlist.toml`),
   `dependency-review` (PRs only; fails on high severity), `application`
   (toolchain pinned AND verified — Node 24.22.1, npm 11.19.1,
-  Go 1.26.10; frontend check/test/build; gofmt/vet/tests/race; the
+  Go 1.26.12; frontend check/test/build; gofmt/vet/tests/race; the
   coverage floor), `chart` (the ingress peer-identity pin,
   `scripts/ci/chart-ingress-pin.sh`; the egress-deny pin,
   `scripts/ci/chart-egress-pin.sh`, which pins the rendered policy against

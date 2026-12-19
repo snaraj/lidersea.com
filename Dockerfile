@@ -20,7 +20,7 @@ RUN npm run check && npm test && npm run build
 
 # Compile and test a static Go binary for both amd64 CI and arm64 production;
 # Buildx selects the matching architecture from this manifest-list pin.
-FROM docker.io/library/golang:1.26.10-trixie@sha256:909771fef53e3dcb0950255f0c9a8b4728c3b841e61509c7b29b098de7ee02d4 AS backend
+FROM docker.io/library/golang:1.26.12-trixie@sha256:d4ca7b1da911392371dfaa6475e733b7a6426da36ab8d28ccc7b0899c8191cf9 AS backend
 ENV CGO_ENABLED=0 \
     GOTOOLCHAIN=local
 WORKDIR /src

@@ -1,8 +1,7 @@
 // surfaces.go serves the surface catalog under /api/ by COMPOSING the domain
-// packages: internal/board, internal/reviews, internal/ratings, and
-// internal/estimates (with its render subpackage) produce every payload; this
-// file owns only the HTTP boundary — routing, method contracts, gates,
-// decoding, and cache identity.
+// packages. Published domain data supplies live payloads; domains with only
+// sample fixtures receive explicit unavailable responses at this boundary.
+// This file owns routing, method contracts, gates, decoding, and cache identity.
 // Routing is explicit: exactly the registry's routes exist, every unknown
 // /api/ path is an opaque 404, and the sitewide read-only contract holds
 // everywhere except the two documented, individually-gated write carve-outs
@@ -52,27 +51,23 @@ func (a *apiHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
-// serveBoard answers GET /api/board: one cursor-paginated page of the
-// media-mosaic/v1 sample board under the surface envelope. The page size is
-// fixed in the domain; the cursor is the only client input and an unknown
-// one is a client error, because cursors are only ever issued by a prior
-// page.
+// serveBoard keeps the board route readable without presenting domain sample
+// fixtures as published work. No cursor is issued while content is unavailable,
+// so every nonempty cursor is unknown, including cursors from sample fixtures.
 func (a *apiHandler) serveBoard(w http.ResponseWriter, r *http.Request) {
 	if !allowReadMethod(w, r) {
 		return
 	}
-	page, err := board.Page(r.URL.Query().Get("cursor"))
-	if err != nil {
-		// The message is the domain's own sentinel, so it is spelled once
-		// rather than copied here. board.Page returns this error and no
-		// other, which is why no discrimination is needed.
+	if r.URL.Query().Get("cursor") != "" {
 		http.Error(w, board.ErrUnknownCursor.Error(), http.StatusBadRequest)
 		return
 	}
-	serveSurfaceJSON(w, r, surface.NewEnvelope(surface.Board, surface.StatusOK, board.PublishedAt(), page))
+	serveSurfaceJSON(w, r, surface.NewEnvelope(surface.Board, surface.StatusUnavailable, time.Time{},
+		surfaceReadUnavailable{Reason: boardContentUnavailableReason}))
 }
 
-// serveReviews answers /api/reviews. Reads are always available. The write
+// serveReviews answers /api/reviews. Reads report unavailable until verified
+// reviews are published; embedded domain fixtures are never served. The write
 // path is the documented carve-out: with REVIEWS_WRITE_ENABLED unset (the
 // default) this route enforces the sitewide GET/HEAD-only contract
 // unchanged; with the gate explicitly on, POST is admitted on this one route
@@ -89,7 +84,8 @@ func (a *apiHandler) serveReviews(w http.ResponseWriter, r *http.Request) {
 	} else if !allowReadMethod(w, r) {
 		return
 	}
-	env := surface.NewEnvelope(surface.Reviews, surface.StatusOK, reviews.PublishedAt(), reviews.Snapshot())
+	env := surface.NewEnvelope(surface.Reviews, surface.StatusUnavailable, time.Time{},
+		surfaceReadUnavailable{Reason: reviewContentUnavailableReason})
 	serveSurfaceJSON(w, r, env)
 }
 
@@ -219,9 +215,9 @@ func allowMethods(w http.ResponseWriter, r *http.Request, methods ...string) boo
 // serveSurfaceJSON serves a read envelope with the same cache identity
 // discipline as serveBytes: a digest strong ETag over the exact payload
 // bytes and the no-cache revalidation class, delegating conditional and HEAD
-// behavior to net/http. Sample-backed envelopes carry their domain's fixed
-// publication instant, so their bytes — and therefore their ETags — are
-// stable and 304 revalidation works end to end.
+// behavior to net/http. Published snapshots carry their provenance instant;
+// unavailable reads use the zero instant because no publication exists. Both
+// stay byte-stable rather than minting a new publication time per request.
 func serveSurfaceJSON(w http.ResponseWriter, r *http.Request, env surface.Envelope) {
 	payload, err := json.Marshal(env)
 	if err != nil {

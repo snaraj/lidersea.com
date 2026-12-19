@@ -109,8 +109,11 @@ export default defineConfig({
     screenshot: 'off',
   },
   webServer: {
-    command: binary,
-    env: { PORT: port },
+    // The wrapper serves tiny synthetic UI doubles from a temporary media
+    // root. It still runs this exact built binary; no asset integrity or
+    // photograph-fidelity claim is inferred from browser interaction checks.
+    command: 'node ./scripts/smoke-server.mjs',
+    env: { PORT: port, LIDERSEA_SMOKE_BINARY: binary },
     /*
       Readiness is the origin's own truthful probe (requirement 8), not a
       sleep: /readyz answers only once the binary can really serve.

@@ -1,0 +1,1261 @@
+{
+  "schemaVersion": 1,
+  "business": "LIDER SEA",
+  "domain": "lidersea.com",
+  "language": "en",
+  "primaryPhone": "410-982-4033",
+  "primaryTel": "+14109824033",
+  "floridaPhone": "561-876-2198",
+  "floridaTel": "+15618762198",
+  "email": "Lidersea@gmail.com",
+  "coverage": "Maryland’s Eastern Shore · Mid-Atlantic · Florida",
+  "mobile": "Home, marina, boatyard and dockside service when the job allows. Travel for larger projects by arrangement.",
+  "filters": [
+    "All Work",
+    "Fiberglass Repairs",
+    "Painting & Refinishing",
+    "Custom Work",
+    "Industrial"
+  ],
+  "hero": {
+    "src": "/media/immutable/5f76b1b68438c88ad60754b3a292442ce6a0388d919157286f95a0fe63322e96/homepage-yacht-1600.webp",
+    "thumbnail": "/media/immutable/c14e5360c838c100d6b1e168720b0cd06b24f83e7d391b98a939bfbd55f2a511/homepage-yacht-720.webp",
+    "width": 960,
+    "height": 1280,
+    "thumbnailWidth": 540,
+    "thumbnailHeight": 720,
+    "alt": "LIDER SEA crew member beside a white yacht in the boatyard",
+    "caption": ""
+  },
+  "van": {
+    "src": "/media/immutable/97cefa9d95750a9b121a485317b15a04e88fec36cfb9132e1656d42ad38125fa/mobile-service-boatyard-1600.webp",
+    "thumbnail": "/media/immutable/38aa55a89797b69afa13669ed94eafd0e24ab9b37e4474f7ebdb9f372cd62a45/mobile-service-boatyard-720.webp",
+    "width": 1600,
+    "height": 916,
+    "thumbnailWidth": 720,
+    "thumbnailHeight": 412,
+    "alt": "LIDER SEA mobile service van at the boatyard",
+    "caption": ""
+  },
+  "logo": {
+    "src": "/media/immutable/4916306757875ad1bce87a8fc65b0d5dfdc7097c89ed30b67830798f22423e97/logo-1600.webp",
+    "thumbnail": "/media/immutable/4916306757875ad1bce87a8fc65b0d5dfdc7097c89ed30b67830798f22423e97/logo-1600.webp",
+    "width": 657,
+    "height": 73,
+    "thumbnailWidth": 657,
+    "thumbnailHeight": 73,
+    "alt": "LIDER SEA",
+    "caption": ""
+  },
+  "projects": [
+    {
+      "id": "white-yacht",
+      "title": "White Yacht Refinishing",
+      "category": "Painting & Refinishing",
+      "description": "Yacht hull finishing in the boatyard.",
+      "cover": {
+        "src": "/media/immutable/24cedd582025e80be5eeb157675fc48033a95e9b3a1346e59a0913b96137436e/2e92e73d-f3e6-49da-9269-67866675673a-1600.webp",
+        "thumbnail": "/media/immutable/7d999e2a3b7b88386b0062cf12106f20fc58dbce4d047e0142a758135454d866/2e92e73d-f3e6-49da-9269-67866675673a-720.webp",
+        "width": 1600,
+        "height": 1200,
+        "thumbnailWidth": 720,
+        "thumbnailHeight": 540,
+        "alt": "White yacht hull finish",
+        "caption": "A wide boatyard view of the white yacht hull and dark waterline stripe."
+      },
+      "photos": [
+        {
+          "src": "/media/immutable/4347c34de440e028f737f866d3bdbd6cd014eceba373fb867135662b0227f993/white-yacht-hull-1-1600.webp",
+          "thumbnail": "/media/immutable/a2af5796bacce0e3b854d0fb8937286af312056ba159abd2f126e132971d27fe/white-yacht-hull-1-720.webp",
+          "width": 1600,
+          "height": 1200,
+          "thumbnailWidth": 720,
+          "thumbnailHeight": 540,
+          "alt": "White Yacht Hull Finish, Photo 1",
+          "caption": ""
+        },
+        {
+          "src": "/media/immutable/0bf203ca83f58a14ff0fcf4ea030a75c7f64c7d235eb401f8586954580b246d9/white-yacht-hull-2-1600.webp",
+          "thumbnail": "/media/immutable/77ace0e7ede78d357492e60881d556f9c670ace181d2d20d6961c3c1d40fde4d/white-yacht-hull-2-720.webp",
+          "width": 1600,
+          "height": 1200,
+          "thumbnailWidth": 720,
+          "thumbnailHeight": 540,
+          "alt": "White Yacht Hull Finish, Photo 2",
+          "caption": ""
+        },
+        {
+          "src": "/media/immutable/21745d311adce79a2be026633991c8becf72d9bacf32ddd7d98e987ee61f02a2/white-yacht-hull-3-1600.webp",
+          "thumbnail": "/media/immutable/9e0a87a03a0eed444ae9a4e31c4bced85bf3329c3da90aa0a1b5b76d9090478f/white-yacht-hull-3-720.webp",
+          "width": 1600,
+          "height": 1200,
+          "thumbnailWidth": 720,
+          "thumbnailHeight": 540,
+          "alt": "White Yacht Hull Finish, Photo 3",
+          "caption": ""
+        },
+        {
+          "src": "/media/immutable/9c42e9a52a05384f9ac92775572336ebb633d673d65abaa992cefbfb3c8619fd/white-yacht-hull-4-1600.webp",
+          "thumbnail": "/media/immutable/fadc31c25af6d38ac58c71d3de60ac63395de144624ffe65a0839ac7c8ce9aad/white-yacht-hull-4-720.webp",
+          "width": 1200,
+          "height": 1600,
+          "thumbnailWidth": 540,
+          "thumbnailHeight": 720,
+          "alt": "White Yacht Hull Finish, Photo 4",
+          "caption": ""
+        },
+        {
+          "src": "/media/immutable/90fa0603f5e1d3d8ddf26ad13a2a4fbe7e277f62e2fb21e06af8162337aa9ab1/white-yacht-hull-5-1600.webp",
+          "thumbnail": "/media/immutable/4fedebba4ed1c90bc0491681fc6a12f83027dc64863580eadc2efffa4e17e737/white-yacht-hull-5-720.webp",
+          "width": 739,
+          "height": 1600,
+          "thumbnailWidth": 333,
+          "thumbnailHeight": 720,
+          "alt": "White Yacht Hull Finish, Photo 5",
+          "caption": ""
+        },
+        {
+          "src": "/media/immutable/f8eca4bac9754b6f26b7f7fac25c9db59711f5daa194ad587c9ab38ef586d488/white-yacht-hull-6-1600.webp",
+          "thumbnail": "/media/immutable/3da621d646b1efb8e782b3046af515fa031fa68ee45059abfc412316a1b95c8f/white-yacht-hull-6-720.webp",
+          "width": 1200,
+          "height": 1600,
+          "thumbnailWidth": 540,
+          "thumbnailHeight": 720,
+          "alt": "White Yacht Hull Finish, Photo 6",
+          "caption": ""
+        },
+        {
+          "src": "/media/immutable/24cedd582025e80be5eeb157675fc48033a95e9b3a1346e59a0913b96137436e/2e92e73d-f3e6-49da-9269-67866675673a-1600.webp",
+          "thumbnail": "/media/immutable/7d999e2a3b7b88386b0062cf12106f20fc58dbce4d047e0142a758135454d866/2e92e73d-f3e6-49da-9269-67866675673a-720.webp",
+          "width": 1600,
+          "height": 1200,
+          "thumbnailWidth": 720,
+          "thumbnailHeight": 540,
+          "alt": "White yacht hull finish",
+          "caption": "A wide boatyard view of the white yacht hull and dark waterline stripe."
+        }
+      ],
+      "videos": []
+    },
+    {
+      "id": "blue-hull",
+      "title": "Blue Hull Painting",
+      "category": "Painting & Refinishing",
+      "description": "A collection of blue hull painting and refinishing work.",
+      "cover": {
+        "src": "/media/immutable/29a001bb9459cb2f7a12d86c2d4c81adb5a8540e36207b3b26f98255b6ad9abf/6a5eae00-2b80-4ff9-9ea7-405b9cdf2801-1600.webp",
+        "thumbnail": "/media/immutable/a5a5f18600d63bdbfc738ce820048aeaca6cd5c31d2679b7e93e143ca9583dcd/6a5eae00-2b80-4ff9-9ea7-405b9cdf2801-720.webp",
+        "width": 1600,
+        "height": 900,
+        "thumbnailWidth": 720,
+        "thumbnailHeight": 405,
+        "alt": "Blue hull refinishing",
+        "caption": "A bow-on view of the glossy blue hull finish."
+      },
+      "photos": [
+        {
+          "src": "/media/immutable/29a001bb9459cb2f7a12d86c2d4c81adb5a8540e36207b3b26f98255b6ad9abf/6a5eae00-2b80-4ff9-9ea7-405b9cdf2801-1600.webp",
+          "thumbnail": "/media/immutable/a5a5f18600d63bdbfc738ce820048aeaca6cd5c31d2679b7e93e143ca9583dcd/6a5eae00-2b80-4ff9-9ea7-405b9cdf2801-720.webp",
+          "width": 1600,
+          "height": 900,
+          "thumbnailWidth": 720,
+          "thumbnailHeight": 405,
+          "alt": "Blue hull refinishing",
+          "caption": "A bow-on view of the glossy blue hull finish."
+        },
+        {
+          "src": "/media/immutable/e1c864a38678e2ea61901075166633b0498d260fc29f4208185a72a0f55dd022/61c7e936-ddfc-46d1-ace7-69a781b96f39-1600.webp",
+          "thumbnail": "/media/immutable/42e86c5c550592870b9cc6d31d7c1722d832c19937b4b0764d4eb8cd88ddfba5/61c7e936-ddfc-46d1-ace7-69a781b96f39-720.webp",
+          "width": 1600,
+          "height": 900,
+          "thumbnailWidth": 720,
+          "thumbnailHeight": 405,
+          "alt": "Blue hull painting in progress",
+          "caption": "A wider workshop view of the blue hull with protective masking still in place."
+        },
+        {
+          "src": "/media/immutable/024fd2228ba4181e6d955c768f6d06bea47895fb8500feb9b6334effac0f3895/af9b9bc8-4a12-4c16-9fd0-87dc4cf54dfb-1600.webp",
+          "thumbnail": "/media/immutable/6c18ddf6e3d8a3ed218ef09b763eca1d4348138a489830a76d38d7ae84e443c8/af9b9bc8-4a12-4c16-9fd0-87dc4cf54dfb-720.webp",
+          "width": 1600,
+          "height": 1200,
+          "thumbnailWidth": 720,
+          "thumbnailHeight": 540,
+          "alt": "Hull Refinishing — surface prep",
+          "caption": "Exposed fiberglass along the yacht’s hull during preparation for refinishing."
+        },
+        {
+          "src": "/media/immutable/03ae72518866c4d4da163963b0192336afffa77dea0707c4c5616fa96591c1cc/99ca092e-006c-4962-b044-df39e8eccde5-1600.webp",
+          "thumbnail": "/media/immutable/4db8b117060041c5b4f484b0e213dd4a4966f668d7a35a53c4fad9e39b8c9db3/99ca092e-006c-4962-b044-df39e8eccde5-720.webp",
+          "width": 1600,
+          "height": 1200,
+          "thumbnailWidth": 720,
+          "thumbnailHeight": 540,
+          "alt": "Hull Refinishing — masking",
+          "caption": "Masking the hull edges and fittings inside the protective enclosure before painting."
+        },
+        {
+          "src": "/media/immutable/9d2cbc55f1d35e61d181d5ddbc780d3cbce5d28dbbfe816773c45306e7b5ef98/c7161de5-a8f1-4b54-aa44-a3d25f11d86d-1600.webp",
+          "thumbnail": "/media/immutable/db3b56bba74654c0af4b67f2ea48b7ab8f457460a6cd288c65f4eb2c2f2990d4/c7161de5-a8f1-4b54-aa44-a3d25f11d86d-720.webp",
+          "width": 1200,
+          "height": 1600,
+          "thumbnailWidth": 540,
+          "thumbnailHeight": 720,
+          "alt": "Hull Refinishing — paint application",
+          "caption": "Dark blue paint on the hull with protective masking still in place around the fittings and edges."
+        },
+        {
+          "src": "/media/immutable/408101026a8cc7935698555d0ab6ab83dc5bc587042bed0e43447c416a48df40/ff6a3030-f86a-4422-87b8-5edef7491f7c-1600.webp",
+          "thumbnail": "/media/immutable/8155f635df11621ee0cbfbb59cde7bacbd13f189abee87b7996faa934f2e86a5/ff6a3030-f86a-4422-87b8-5edef7491f7c-720.webp",
+          "width": 1600,
+          "height": 1200,
+          "thumbnailWidth": 720,
+          "thumbnailHeight": 540,
+          "alt": "Hull Refinishing — blue finish",
+          "caption": "A wide view of the glossy blue hull with the upper surfaces still masked."
+        },
+        {
+          "src": "/media/immutable/dc07f1bb5cf2abaa17bdbf262f1d2c72e99711cfbfdc25b0c8e96e71e6a11273/fc128a34-be43-422a-8880-4bd58bc95629-1600.webp",
+          "thumbnail": "/media/immutable/824c082a0a9f51fa766e9b9db9ee87fb1f9d10a0413a40b65f2b2fbc11b2baaa/fc128a34-be43-422a-8880-4bd58bc95629-720.webp",
+          "width": 1600,
+          "height": 1600,
+          "thumbnailWidth": 720,
+          "thumbnailHeight": 720,
+          "alt": "White Stripe Detail",
+          "caption": "The glossy blue hull with its white stripe visible after the masking came off."
+        }
+      ],
+      "videos": []
+    },
+    {
+      "id": "custom-cabin",
+      "title": "Custom Cabin Refit",
+      "category": "Custom Work",
+      "description": "Framing, built-in seating, wood flooring and a compass rose tabletop.",
+      "cover": {
+        "src": "/media/immutable/402168a7fc091426d327d853609d28b3e0f17611bd735d3ca8cc8efd9ac4ffad/custom-cabin-1-1600.webp",
+        "thumbnail": "/media/immutable/d16c7623276ec10f27af18ee9b2d62c72eb5f02ae5c7b353f90ca19b470ee012/custom-cabin-1-720.webp",
+        "width": 1600,
+        "height": 1200,
+        "thumbnailWidth": 720,
+        "thumbnailHeight": 540,
+        "alt": "Completed Cabin",
+        "caption": "Completed Cabin"
+      },
+      "photos": [
+        {
+          "src": "/media/immutable/402168a7fc091426d327d853609d28b3e0f17611bd735d3ca8cc8efd9ac4ffad/custom-cabin-1-1600.webp",
+          "thumbnail": "/media/immutable/d16c7623276ec10f27af18ee9b2d62c72eb5f02ae5c7b353f90ca19b470ee012/custom-cabin-1-720.webp",
+          "width": 1600,
+          "height": 1200,
+          "thumbnailWidth": 720,
+          "thumbnailHeight": 540,
+          "alt": "Completed Cabin",
+          "caption": "Completed Cabin"
+        },
+        {
+          "src": "/media/immutable/d49ade21c489e7f40e2b7ae93af1cd6266fdafcf006146353e62a621fc9d22bb/custom-cabin-2-1600.webp",
+          "thumbnail": "/media/immutable/147be965bb25163d6c1280591476ecb4013a78b37cbfbea04dc438aa5b9b7fa6/custom-cabin-2-720.webp",
+          "width": 1200,
+          "height": 1600,
+          "thumbnailWidth": 540,
+          "thumbnailHeight": 720,
+          "alt": "Plywood Base Framing",
+          "caption": "Plywood Base Framing"
+        },
+        {
+          "src": "/media/immutable/34dc897679fc90282042c2f5ef03fd1678b1df8fa4112f44ffc9a205ba679eb5/custom-cabin-3-1600.webp",
+          "thumbnail": "/media/immutable/534b6f0cabb40f8a60bd01e5672339c33bdf6b2f6a19df0752cbbc721d8f2817/custom-cabin-3-720.webp",
+          "width": 1600,
+          "height": 1200,
+          "thumbnailWidth": 720,
+          "thumbnailHeight": 540,
+          "alt": "Platform Fit-Up",
+          "caption": "Platform Fit-Up"
+        },
+        {
+          "src": "/media/immutable/fb1446b8445857dce5d4a92abbb124f7459167af168c931a23611172dfc9bce2/custom-cabin-4-1600.webp",
+          "thumbnail": "/media/immutable/b6bd1b7c60a17158f39880ce04c2dee903861ee2e0debc397318cf047514eda8/custom-cabin-4-720.webp",
+          "width": 1200,
+          "height": 1600,
+          "thumbnailWidth": 540,
+          "thumbnailHeight": 720,
+          "alt": "Bench Assembly",
+          "caption": "Bench Assembly"
+        },
+        {
+          "src": "/media/immutable/ba2628635274e980a99fcde15b74cfde9d6a161c6d933c83a05a90e5db95190f/custom-cabin-5-1600.webp",
+          "thumbnail": "/media/immutable/a5f508806673b625cac4ce3a6280ab7ef896a76b88b89bbf8af02f700ab4908e/custom-cabin-5-720.webp",
+          "width": 1600,
+          "height": 1200,
+          "thumbnailWidth": 720,
+          "thumbnailHeight": 540,
+          "alt": "Cabinet Fit-Up",
+          "caption": "Cabinet Fit-Up"
+        },
+        {
+          "src": "/media/immutable/abbced2ec393a46d94c30ea0c48cd568b7edb191ad75553ffe006dd523f141d5/custom-cabin-6-1600.webp",
+          "thumbnail": "/media/immutable/f22c5d41ff0833b44fd0743cf06658dc644f5839b330c992a96a935d697f2f36/custom-cabin-6-720.webp",
+          "width": 1200,
+          "height": 1600,
+          "thumbnailWidth": 540,
+          "thumbnailHeight": 720,
+          "alt": "Coated Interior Surfaces",
+          "caption": "Coated Interior Surfaces"
+        },
+        {
+          "src": "/media/immutable/97132a60d2bcfd89d56af4bc82fdb7930e5599f0fb07e09f365778c9738cb74f/custom-cabin-7-1600.webp",
+          "thumbnail": "/media/immutable/034455e9fa2006d6f6da088152b22f26b9b73c09981dbcdccaa87e8d19096366/custom-cabin-7-720.webp",
+          "width": 1600,
+          "height": 1200,
+          "thumbnailWidth": 720,
+          "thumbnailHeight": 540,
+          "alt": "Coating in Progress",
+          "caption": "Coating in Progress"
+        },
+        {
+          "src": "/media/immutable/1c928837ede77f8f8842c06d371b54b1ed1db6717b2190f31bdce42bf4718b95/custom-cabin-8-1600.webp",
+          "thumbnail": "/media/immutable/ed8953cc65b12579928dbd2e460be0c102f53a0ebed5b6e9d2cf9d0b10ead1b8/custom-cabin-8-720.webp",
+          "width": 1200,
+          "height": 1600,
+          "thumbnailWidth": 540,
+          "thumbnailHeight": 720,
+          "alt": "Striped Wood Flooring",
+          "caption": "Striped Wood Flooring"
+        },
+        {
+          "src": "/media/immutable/12bdb6e588c9e5ec33af5663e92ffe9242e68217947dce4cbeef1e8158d2cf37/custom-cabin-9-1600.webp",
+          "thumbnail": "/media/immutable/8bb48959363e89b8a5fccc891ac6dd8ca0ab903d78ab781f5c4cb8a8626242eb/custom-cabin-9-720.webp",
+          "width": 1200,
+          "height": 1600,
+          "thumbnailWidth": 540,
+          "thumbnailHeight": 720,
+          "alt": "Compass Rose Inlay",
+          "caption": "Compass Rose Inlay"
+        },
+        {
+          "src": "/media/immutable/bb1d754aac310b50ae21c2a82641c6042767d32b71dfb944085e3cb6241a1489/custom-cabin-10-1600.webp",
+          "thumbnail": "/media/immutable/2db42f33ec184a8b3bafb433a06525567aa2064ff17ec470107a1204dc6598d1/custom-cabin-10-720.webp",
+          "width": 1200,
+          "height": 1600,
+          "thumbnailWidth": 540,
+          "thumbnailHeight": 720,
+          "alt": "Tabletop Installed",
+          "caption": "Tabletop Installed"
+        }
+      ],
+      "videos": []
+    },
+    {
+      "id": "deck-repair",
+      "title": "Deck Fiberglass Repair",
+      "category": "Fiberglass Repairs",
+      "description": "Opening the deck, fitting replacement core and applying fiberglass.",
+      "cover": {
+        "src": "/media/immutable/5327af849aa79c272549845bf8f0934ebe16bd00a125632163440bb07e2dd3c5/38679261-6806-4cc7-b64c-de2bab5daa4d-1600.webp",
+        "thumbnail": "/media/immutable/55c5ca7fbd1428b74053d2c73f01f543f8eaa045b7de018d11873f64699e1736/38679261-6806-4cc7-b64c-de2bab5daa4d-720.webp",
+        "width": 1200,
+        "height": 1600,
+        "thumbnailWidth": 540,
+        "thumbnailHeight": 720,
+        "alt": "Fitting the new deck core",
+        "caption": "Replacement core panels fitted into the opened deck around the hatch."
+      },
+      "photos": [
+        {
+          "src": "/media/immutable/355579794f01a2321255f52b9885d7ac3b39971a1420215d788349862975a3f3/61cd25f7-89dc-4c9e-92e8-69399b0a0a43-1600.webp",
+          "thumbnail": "/media/immutable/7b5077c88b0fae7fae5ff786ac383a47c3e6b7cc043285fc526fc27611984dd1/61cd25f7-89dc-4c9e-92e8-69399b0a0a43-720.webp",
+          "width": 1200,
+          "height": 1600,
+          "thumbnailWidth": 540,
+          "thumbnailHeight": 720,
+          "alt": "Deck repair layout",
+          "caption": "The repair area marked out on the nonskid deck beside the hatch."
+        },
+        {
+          "src": "/media/immutable/280f3a0009bf3c39b2a4c4b439c036cc3e3d57a156650525e39166ba9fca8aad/4a2bf6b1-1865-4da5-94d8-bdacff9f5b29-1600.webp",
+          "thumbnail": "/media/immutable/44904dbbcacb9ddf3a84b6ed74d4b8845c7fe24dadc57b06d7184c2fa4f12b97/4a2bf6b1-1865-4da5-94d8-bdacff9f5b29-720.webp",
+          "width": 1200,
+          "height": 1600,
+          "thumbnailWidth": 540,
+          "thumbnailHeight": 720,
+          "alt": "Rotted deck core exposed",
+          "caption": "The deck beside the hatch opened to reveal the deteriorated wood core beneath the fiberglass."
+        },
+        {
+          "src": "/media/immutable/5327af849aa79c272549845bf8f0934ebe16bd00a125632163440bb07e2dd3c5/38679261-6806-4cc7-b64c-de2bab5daa4d-1600.webp",
+          "thumbnail": "/media/immutable/55c5ca7fbd1428b74053d2c73f01f543f8eaa045b7de018d11873f64699e1736/38679261-6806-4cc7-b64c-de2bab5daa4d-720.webp",
+          "width": 1200,
+          "height": 1600,
+          "thumbnailWidth": 540,
+          "thumbnailHeight": 720,
+          "alt": "Fitting the new deck core",
+          "caption": "Replacement core panels fitted into the opened deck around the hatch."
+        },
+        {
+          "src": "/media/immutable/2ad8284959643ef301aa581a710d5365e74ad374e2462f00739cc6a773371020/2dd4c77f-fcb6-4342-9678-68ce870c9427-1600.webp",
+          "thumbnail": "/media/immutable/0727c80736a75ecb80f4e22a941a06485d7b4f51e578cc493258bc976bf4833f/2dd4c77f-fcb6-4342-9678-68ce870c9427-720.webp",
+          "width": 1600,
+          "height": 1200,
+          "thumbnailWidth": 720,
+          "thumbnailHeight": 540,
+          "alt": "Applying resin to the new deck core",
+          "caption": "Resin being rolled over the replacement core panels around the hatch."
+        }
+      ],
+      "videos": []
+    },
+    {
+      "id": "boston-whaler",
+      "title": "1974 Boston Whaler Restoration",
+      "category": "Fiberglass Repairs",
+      "description": "Fiberglass and finishing work on a 1974 Boston Whaler.",
+      "cover": {
+        "src": "/media/immutable/57571a9502fc2ed03f987d851eeb4074c5e83c6dd4176bb81238a1080fe2ae91/boston-whaler-1974-5-1600.webp",
+        "thumbnail": "/media/immutable/93fc298236d235bb6f5732fd237e43ca8fb03fdade3cd0e3ee3a9696c494ccb4/boston-whaler-1974-5-720.webp",
+        "width": 1200,
+        "height": 1600,
+        "thumbnailWidth": 540,
+        "thumbnailHeight": 720,
+        "alt": "1974 Boston Whaler Restoration, Photo 5",
+        "caption": ""
+      },
+      "photos": [
+        {
+          "src": "/media/immutable/8e4c35b1c6ac6455b6a95660586153f575c1316d5fe2bca6f72347a46e2bdb5b/boston-whaler-1974-1-1600.webp",
+          "thumbnail": "/media/immutable/d0f34601bc85119cf9235bc05df2ceb4fed3442e114c558ade7d3519a5804c3a/boston-whaler-1974-1-720.webp",
+          "width": 1200,
+          "height": 1600,
+          "thumbnailWidth": 540,
+          "thumbnailHeight": 720,
+          "alt": "1974 Boston Whaler Restoration, Photo 1",
+          "caption": ""
+        },
+        {
+          "src": "/media/immutable/e8ab713084d3fcd96f291ad6757cac2f43d604d6d25b933ced1d694b3cf17165/boston-whaler-1974-2-1600.webp",
+          "thumbnail": "/media/immutable/a2a3d02b1852ace517366a376c953e5e635d0cc5ac166b9db7c5d3cdcd5992c2/boston-whaler-1974-2-720.webp",
+          "width": 1200,
+          "height": 1600,
+          "thumbnailWidth": 540,
+          "thumbnailHeight": 720,
+          "alt": "1974 Boston Whaler Restoration, Photo 2",
+          "caption": ""
+        },
+        {
+          "src": "/media/immutable/05f6106001eb7d23241519824aa27c856dae05012db88a30478c08720e684e22/boston-whaler-1974-3-1600.webp",
+          "thumbnail": "/media/immutable/696dd1f3a890ce4e7fc244cf633552cfee05b3655db67778e7c5539ab43c628f/boston-whaler-1974-3-720.webp",
+          "width": 1200,
+          "height": 1600,
+          "thumbnailWidth": 540,
+          "thumbnailHeight": 720,
+          "alt": "1974 Boston Whaler Restoration, Photo 3",
+          "caption": ""
+        },
+        {
+          "src": "/media/immutable/e63fc9b313092c5d49476d2018546fc474e46aea5dcf70d9c85000af7d386e3c/boston-whaler-1974-4-1600.webp",
+          "thumbnail": "/media/immutable/e1605ac44f72328d9ff8772a3b0f0e33b2a239bb7998fdb1a4a8acc081487d96/boston-whaler-1974-4-720.webp",
+          "width": 1200,
+          "height": 1600,
+          "thumbnailWidth": 540,
+          "thumbnailHeight": 720,
+          "alt": "1974 Boston Whaler Restoration, Photo 4",
+          "caption": ""
+        },
+        {
+          "src": "/media/immutable/57571a9502fc2ed03f987d851eeb4074c5e83c6dd4176bb81238a1080fe2ae91/boston-whaler-1974-5-1600.webp",
+          "thumbnail": "/media/immutable/93fc298236d235bb6f5732fd237e43ca8fb03fdade3cd0e3ee3a9696c494ccb4/boston-whaler-1974-5-720.webp",
+          "width": 1200,
+          "height": 1600,
+          "thumbnailWidth": 540,
+          "thumbnailHeight": 720,
+          "alt": "1974 Boston Whaler Restoration, Photo 5",
+          "caption": ""
+        },
+        {
+          "src": "/media/immutable/df883ba3bbcc7aea10a8b361a9b8bf0399e5721bdbf242d1a16664cadf2e5feb/boston-whaler-1974-6-1600.webp",
+          "thumbnail": "/media/immutable/38d2a9e1c8fad1a347862b187e7244308d5d9f53548d969e6afc774670835145/boston-whaler-1974-6-720.webp",
+          "width": 1200,
+          "height": 1600,
+          "thumbnailWidth": 540,
+          "thumbnailHeight": 720,
+          "alt": "1974 Boston Whaler Restoration, Photo 6",
+          "caption": ""
+        }
+      ],
+      "videos": []
+    },
+    {
+      "id": "silverton",
+      "title": "Silverton Fiberglass Repair",
+      "category": "Fiberglass Repairs",
+      "description": "Fiberglass access work for engine removal.",
+      "cover": {
+        "src": "/media/immutable/82d4c94437e90894410cbda31a8b359e69f832a59c780e0f668322a5f5319f97/silverton-engine-1-1600.webp",
+        "thumbnail": "/media/immutable/702e9d04514b41e5a8bf787fbaef161348e2319dae0d2fff06c2f269f8430a66/silverton-engine-1-720.webp",
+        "width": 1600,
+        "height": 1200,
+        "thumbnailWidth": 720,
+        "thumbnailHeight": 540,
+        "alt": "Silverton Fiberglass Repair, Photo 1",
+        "caption": ""
+      },
+      "photos": [
+        {
+          "src": "/media/immutable/82d4c94437e90894410cbda31a8b359e69f832a59c780e0f668322a5f5319f97/silverton-engine-1-1600.webp",
+          "thumbnail": "/media/immutable/702e9d04514b41e5a8bf787fbaef161348e2319dae0d2fff06c2f269f8430a66/silverton-engine-1-720.webp",
+          "width": 1600,
+          "height": 1200,
+          "thumbnailWidth": 720,
+          "thumbnailHeight": 540,
+          "alt": "Silverton Fiberglass Repair, Photo 1",
+          "caption": ""
+        },
+        {
+          "src": "/media/immutable/13c610e8e6b42b5ea3da741733b21a9a58b3aeacee4376355da036dbbcb0408e/silverton-engine-2-1600.webp",
+          "thumbnail": "/media/immutable/05173025268608a96f28cdd74ea5a50f7b6f3bf97a492623e1925cfa9a6dc8da/silverton-engine-2-720.webp",
+          "width": 1200,
+          "height": 1600,
+          "thumbnailWidth": 540,
+          "thumbnailHeight": 720,
+          "alt": "Silverton Fiberglass Repair, Photo 2",
+          "caption": ""
+        },
+        {
+          "src": "/media/immutable/b58d66d7772fc188f04641e0953360bedc47e2e9226a27dd01c58a032b5f0b60/silverton-engine-3-1600.webp",
+          "thumbnail": "/media/immutable/bb5ff8e02c72d55491d232d3b440086817e17c87fa16ec59e38e3af5e4c54bda/silverton-engine-3-720.webp",
+          "width": 1200,
+          "height": 1600,
+          "thumbnailWidth": 540,
+          "thumbnailHeight": 720,
+          "alt": "Silverton Fiberglass Repair, Photo 3",
+          "caption": ""
+        },
+        {
+          "src": "/media/immutable/c7c6e6d03d0ceaba591e2ea3c57f8ad1a536c5d037a46ba5baacab6c5dc28ad4/silverton-engine-4-1600.webp",
+          "thumbnail": "/media/immutable/d90170145616fad6a096c750551b1226fbc81e4de727a467b54c119d92165b42/silverton-engine-4-720.webp",
+          "width": 1200,
+          "height": 1600,
+          "thumbnailWidth": 540,
+          "thumbnailHeight": 720,
+          "alt": "Silverton Fiberglass Repair, Photo 4",
+          "caption": ""
+        },
+        {
+          "src": "/media/immutable/4123f9e52f533c7584cc642c7358563a75cc5e46e95c3985438ae5760823f99d/silverton-engine-5-1600.webp",
+          "thumbnail": "/media/immutable/1da76bdcf02fa3fc6ab539b3b6226298f880baecb296bf8b0fdca028021c6999/silverton-engine-5-720.webp",
+          "width": 1200,
+          "height": 1600,
+          "thumbnailWidth": 540,
+          "thumbnailHeight": 720,
+          "alt": "Silverton Fiberglass Repair, Photo 5",
+          "caption": ""
+        },
+        {
+          "src": "/media/immutable/b274b6e1438979d1c5ce9b541bc314cb5d98a873e2487abcd09f692ef083e227/03383858-3c4f-4028-b8f8-4d71a63bffa0-1600.webp",
+          "thumbnail": "/media/immutable/3b076d94ec8039635df0602e84389682520a60218225a3bdf80f65d6e9a6a5d2/03383858-3c4f-4028-b8f8-4d71a63bffa0-720.webp",
+          "width": 1200,
+          "height": 1600,
+          "thumbnailWidth": 540,
+          "thumbnailHeight": 720,
+          "alt": "Yacht work in progress",
+          "caption": "A boatyard view of the yacht with protective sheeting in place."
+        },
+        {
+          "src": "/media/immutable/cf89829562ecc22d5174424b9ef16408e8707d0991accf33e52c216e4638e02a/d75a80de-a357-436d-949a-985481bbab3e-1600.webp",
+          "thumbnail": "/media/immutable/c099988801d22e13e22295e39f0a9d277c729fe90b8db99771cc1dd49ebf3f69/d75a80de-a357-436d-949a-985481bbab3e-720.webp",
+          "width": 1200,
+          "height": 1600,
+          "thumbnailWidth": 540,
+          "thumbnailHeight": 720,
+          "alt": "Silverton fiberglass repair in progress",
+          "caption": "A close-up of the repair area around and below the cabin window."
+        }
+      ],
+      "videos": [
+        {
+          "src": "/media/immutable/885e527ab6275b471a0c8f23d3d00a5a78e159767cd8e76e062b72210da1aeb2/silverton-engine-removal.mp4",
+          "width": 360,
+          "height": 640,
+          "title": "Silverton Fiberglass Repair — work in progress"
+        },
+        {
+          "src": "/media/immutable/d456a2ab872409d8aad10a020566806ef8d2c97959af9f2bce14d020af317658/silverton-engine-removal-2.mp4",
+          "width": 360,
+          "height": 640,
+          "title": "Silverton Fiberglass Repair — work in progress"
+        }
+      ]
+    },
+    {
+      "id": "bottom",
+      "title": "Bottom Restoration",
+      "category": "Painting & Refinishing",
+      "description": "Photos and video of bottom restoration work.",
+      "cover": {
+        "src": "/media/immutable/177e711e33979d357a5dc6b03d4cc64e869c847b48e0f6206eb064a6319eccef/bottom-restoration-4-1600.webp",
+        "thumbnail": "/media/immutable/60a7f2cf534ea56f541c30ce9f6c811ff65a4b724a80067a235f425f5e298a39/bottom-restoration-4-720.webp",
+        "width": 1600,
+        "height": 1200,
+        "thumbnailWidth": 720,
+        "thumbnailHeight": 540,
+        "alt": "Bottom Restoration, Photo 4",
+        "caption": ""
+      },
+      "photos": [
+        {
+          "src": "/media/immutable/6b9da17a3911ba456b181823ecbc8262c388a63e8c781a4e85a893c32872ceb6/bottom-restoration-1-1600.webp",
+          "thumbnail": "/media/immutable/6ef25654da97db6c16b7903dc385564b128c32ac6d2e70718366da021ca91d05/bottom-restoration-1-720.webp",
+          "width": 1600,
+          "height": 1200,
+          "thumbnailWidth": 720,
+          "thumbnailHeight": 540,
+          "alt": "Bottom Restoration, Photo 1",
+          "caption": ""
+        },
+        {
+          "src": "/media/immutable/5b43bc4bb2dd7881a5d4626141ac6cbfb604bd075e850b363290d43c3e4b2714/bottom-restoration-2-1600.webp",
+          "thumbnail": "/media/immutable/34825f7ed836bbb0b6c83fbaa1db88e530bbc9c28b343cfd5dcd332bcaf1ee67/bottom-restoration-2-720.webp",
+          "width": 1200,
+          "height": 1600,
+          "thumbnailWidth": 540,
+          "thumbnailHeight": 720,
+          "alt": "Bottom Restoration, Photo 2",
+          "caption": ""
+        },
+        {
+          "src": "/media/immutable/eb7162ddcac9ce227a699dc6efe3b07d9ce5665d4b78534ec497ec2c74372845/bottom-restoration-3-1600.webp",
+          "thumbnail": "/media/immutable/459ad344f4a4d6b07fc320b154fc3adb1dc946c5f8d7ffbb8694b79c846b3b5d/bottom-restoration-3-720.webp",
+          "width": 1200,
+          "height": 1600,
+          "thumbnailWidth": 540,
+          "thumbnailHeight": 720,
+          "alt": "Bottom Restoration, Photo 3",
+          "caption": ""
+        },
+        {
+          "src": "/media/immutable/177e711e33979d357a5dc6b03d4cc64e869c847b48e0f6206eb064a6319eccef/bottom-restoration-4-1600.webp",
+          "thumbnail": "/media/immutable/60a7f2cf534ea56f541c30ce9f6c811ff65a4b724a80067a235f425f5e298a39/bottom-restoration-4-720.webp",
+          "width": 1600,
+          "height": 1200,
+          "thumbnailWidth": 720,
+          "thumbnailHeight": 540,
+          "alt": "Bottom Restoration, Photo 4",
+          "caption": ""
+        }
+      ],
+      "videos": [
+        {
+          "src": "/media/immutable/f781002fad33984b1f890014c39fed0210a9d23c1ac0a1e8204c35bdcf7145f6/bottom-restoration.mp4",
+          "width": 360,
+          "height": 640,
+          "title": "Bottom Restoration — work in progress"
+        }
+      ]
+    },
+    {
+      "id": "bow",
+      "title": "Structural Bow Repair",
+      "category": "Fiberglass Repairs",
+      "description": "Fiberglass repair and refinishing at the bow.",
+      "cover": {
+        "src": "/media/immutable/0b76f20f9a81db7837f314e7c65cf4f16beab651eb90fa152ae657509ec409c4/b955a4e1-3a11-42c3-9407-dd61820d9f8a-1600.webp",
+        "thumbnail": "/media/immutable/7124f1b1a30079ef95ee018afeacf1734eba16ae9108327dceddcada34b5709c/b955a4e1-3a11-42c3-9407-dd61820d9f8a-720.webp",
+        "width": 1200,
+        "height": 1600,
+        "thumbnailWidth": 540,
+        "thumbnailHeight": 720,
+        "alt": "Structural Bow Repair — refinished bow",
+        "caption": "The rebuilt and refinished bow, with the trim back in place around the repaired area."
+      },
+      "photos": [
+        {
+          "src": "/media/immutable/fbb5543503015490991933507ab037fa6bbece44b539524acda50d9286e040c1/df2f710e-393b-4d74-8334-c8a4bdff6d66-1600.webp",
+          "thumbnail": "/media/immutable/b4d8f235614dcafdd7ad5693b753bb5ad8ae9cdb0807d9ebff0c6469e23110dc/df2f710e-393b-4d74-8334-c8a4bdff6d66-720.webp",
+          "width": 1600,
+          "height": 1200,
+          "thumbnailWidth": 720,
+          "thumbnailHeight": 540,
+          "alt": "Structural bow repair — fiberglass exposed",
+          "caption": "A bow-on view of the opened repair area and exposed fiberglass at the tip of the bow."
+        },
+        {
+          "src": "/media/immutable/cf3e52c3cb7c373740f430609ec9c50c16d8454a5d20b283375df218b77cc976/b2fb1866-4b9d-4dc9-a1b7-6e5197f36e48-1600.webp",
+          "thumbnail": "/media/immutable/896c5d30e095b748286afdd920e4933a4b8aa3772818b0270bcf8b5ea718fc54/b2fb1866-4b9d-4dc9-a1b7-6e5197f36e48-720.webp",
+          "width": 1200,
+          "height": 1600,
+          "thumbnailWidth": 540,
+          "thumbnailHeight": 720,
+          "alt": "Fiberglass Exposed",
+          "caption": "Structural bow repair in progress, with exposed fiberglass shaped around the opening."
+        },
+        {
+          "src": "/media/immutable/0b76f20f9a81db7837f314e7c65cf4f16beab651eb90fa152ae657509ec409c4/b955a4e1-3a11-42c3-9407-dd61820d9f8a-1600.webp",
+          "thumbnail": "/media/immutable/7124f1b1a30079ef95ee018afeacf1734eba16ae9108327dceddcada34b5709c/b955a4e1-3a11-42c3-9407-dd61820d9f8a-720.webp",
+          "width": 1200,
+          "height": 1600,
+          "thumbnailWidth": 540,
+          "thumbnailHeight": 720,
+          "alt": "Structural Bow Repair — refinished bow",
+          "caption": "The rebuilt and refinished bow, with the trim back in place around the repaired area."
+        },
+        {
+          "src": "/media/immutable/6be8b0f4b7003a4c728285a7e1058d40208f37622de46df890efcdd052c74c2d/b492a8fd-c617-48c7-8e1b-95dc16c98240-1600.webp",
+          "thumbnail": "/media/immutable/95c51a6ba514e738dc669f1a9e513b763778b12f72c2a7ff862484e665e61d8e/b492a8fd-c617-48c7-8e1b-95dc16c98240-720.webp",
+          "width": 1600,
+          "height": 1200,
+          "thumbnailWidth": 720,
+          "thumbnailHeight": 540,
+          "alt": "Structural Bow Repair — overhead detail",
+          "caption": "Overhead close-up of the refinished bow and the metal trim along its edge."
+        }
+      ],
+      "videos": []
+    },
+    {
+      "id": "cabin-floor",
+      "title": "Custom Cabin Flooring",
+      "category": "Custom Work",
+      "description": "Plank layout, installation and finished cabin flooring.",
+      "cover": {
+        "src": "/media/immutable/b82c4de0136ff2a0f436b6de6c38b9adce7482e47cd56590fd4965600e09f110/cabin-flooring-1-1600.webp",
+        "thumbnail": "/media/immutable/01d170195b348e06a5be2e420def5adbe2885df9495deea6812626a0154f494d/cabin-flooring-1-720.webp",
+        "width": 1200,
+        "height": 1600,
+        "thumbnailWidth": 540,
+        "thumbnailHeight": 720,
+        "alt": "Finished Cabin Flooring",
+        "caption": "The finished plank floor viewed toward the main seating area."
+      },
+      "photos": [
+        {
+          "src": "/media/immutable/b82c4de0136ff2a0f436b6de6c38b9adce7482e47cd56590fd4965600e09f110/cabin-flooring-1-1600.webp",
+          "thumbnail": "/media/immutable/01d170195b348e06a5be2e420def5adbe2885df9495deea6812626a0154f494d/cabin-flooring-1-720.webp",
+          "width": 1200,
+          "height": 1600,
+          "thumbnailWidth": 540,
+          "thumbnailHeight": 720,
+          "alt": "Finished Cabin Flooring",
+          "caption": "The finished plank floor viewed toward the main seating area."
+        },
+        {
+          "src": "/media/immutable/ef29bbe5bfda7b7b27ce28cec57a069385195dda27672ddc091fb8c2ae975e1b/cabin-flooring-2-1600.webp",
+          "thumbnail": "/media/immutable/bf07b3ed670bae5c5932d78a95b8faf2aaffea24cb11df0d65d3a65228b0f16b/cabin-flooring-2-720.webp",
+          "width": 1200,
+          "height": 1600,
+          "thumbnailWidth": 540,
+          "thumbnailHeight": 720,
+          "alt": "Subfloor and Plank Layout",
+          "caption": "New planks laid out over the plywood beside the cabinetry."
+        },
+        {
+          "src": "/media/immutable/5f0f51543bc1d10665ae05b1223448cbf0859497fed1aa43ae99af7e864f347b/cabin-flooring-3-1600.webp",
+          "thumbnail": "/media/immutable/3a1ed69eb5c4eddf00ed34c02ab6af35a2f4a424746636c1dfcce545e48c55e7/cabin-flooring-3-720.webp",
+          "width": 1200,
+          "height": 1600,
+          "thumbnailWidth": 540,
+          "thumbnailHeight": 720,
+          "alt": "Plank Installation",
+          "caption": "Flooring taking shape along the passage between the seating and cabinetry."
+        },
+        {
+          "src": "/media/immutable/87e2c505f7b0fb7f753f468dd3a833924a2b834d79280ca7246e63128af6d189/cabin-flooring-4-1600.webp",
+          "thumbnail": "/media/immutable/bc6aa162d3eb33b5bf978b1fa658a588c9b3bf2220a57b3de89aaf014bb9f0fc/cabin-flooring-4-720.webp",
+          "width": 1200,
+          "height": 1600,
+          "thumbnailWidth": 540,
+          "thumbnailHeight": 720,
+          "alt": "Finished Floor at the Aft Entry",
+          "caption": "The installed flooring alongside the curved seating and aft doorway."
+        }
+      ],
+      "videos": []
+    },
+    {
+      "id": "custom-deck",
+      "title": "Custom Deck Fabrication",
+      "category": "Custom Work",
+      "description": "Fit-up, fiberglass work and fairing on a custom deck assembly.",
+      "cover": {
+        "src": "/media/immutable/46aedc6f8e24fccf10b2db186c581649b8c39939a6e6541e9674cb7b0dccd659/custom-deck-4-1600.webp",
+        "thumbnail": "/media/immutable/53bb41dfe1b99023a3aa1773672fef63bd18d983931eb2e73c40f174f6328244/custom-deck-4-720.webp",
+        "width": 1600,
+        "height": 1200,
+        "thumbnailWidth": 720,
+        "thumbnailHeight": 540,
+        "alt": "Fairing in Progress",
+        "caption": "Fairing compound being applied around the recessed opening."
+      },
+      "photos": [
+        {
+          "src": "/media/immutable/862e039af527f08bc416376a6f89f7ec09ab6a4c956a8842ccae0702fc47bc9d/custom-deck-1-1600.webp",
+          "thumbnail": "/media/immutable/c6359ad8774571f55f91cb196700e5c44b411d6f4c0e7b9f2fa217d62ae30638/custom-deck-1-720.webp",
+          "width": 1200,
+          "height": 1600,
+          "thumbnailWidth": 540,
+          "thumbnailHeight": 720,
+          "alt": "Prepared Deck Assembly",
+          "caption": "The shaped assembly and recessed opening during surface preparation."
+        },
+        {
+          "src": "/media/immutable/ad01bbc7a99af693195207012f7e1c08ece28992c1f249493c3f5ccf7336a3c4/custom-deck-2-1600.webp",
+          "thumbnail": "/media/immutable/3e15f4d6659a75545d15d9d762eef431344be0b99f1ed8b2b7219acb3ed3e1ef/custom-deck-2-720.webp",
+          "width": 1600,
+          "height": 1200,
+          "thumbnailWidth": 720,
+          "thumbnailHeight": 540,
+          "alt": "Plywood Fit-Up",
+          "caption": "Plywood panels fitted against the existing deck and sidewall."
+        },
+        {
+          "src": "/media/immutable/2120e121cf27a7b152a0fc33495299173e9fc2096034f8250dc083ab3360c3cc/custom-deck-3-1600.webp",
+          "thumbnail": "/media/immutable/8ca2db897104c51a335b4dd3dbd114a4c2c451d4a14e623b5931c2dadee70132/custom-deck-3-720.webp",
+          "width": 1200,
+          "height": 1600,
+          "thumbnailWidth": 540,
+          "thumbnailHeight": 720,
+          "alt": "Fiberglass at the Seams",
+          "caption": "Fiberglass work along the joints of the plywood assembly."
+        },
+        {
+          "src": "/media/immutable/46aedc6f8e24fccf10b2db186c581649b8c39939a6e6541e9674cb7b0dccd659/custom-deck-4-1600.webp",
+          "thumbnail": "/media/immutable/53bb41dfe1b99023a3aa1773672fef63bd18d983931eb2e73c40f174f6328244/custom-deck-4-720.webp",
+          "width": 1600,
+          "height": 1200,
+          "thumbnailWidth": 720,
+          "thumbnailHeight": 540,
+          "alt": "Fairing in Progress",
+          "caption": "Fairing compound being applied around the recessed opening."
+        }
+      ],
+      "videos": []
+    },
+    {
+      "id": "gyroplane",
+      "title": "Gyroplane Refinishing",
+      "category": "Painting & Refinishing",
+      "description": "Workshop views and specialty aircraft refinishing.",
+      "cover": {
+        "src": "/media/immutable/84974fcff98d4fbd493a15c065fa06da76ab551d5940af973fba7b7860ab4598/2e734109-f415-4484-94a3-d6a10131c006-1600.webp",
+        "thumbnail": "/media/immutable/a68bf1f52ad2c551ddfd63baa042145867500613b3e971e6a59d982386fcf3bd/2e734109-f415-4484-94a3-d6a10131c006-720.webp",
+        "width": 1200,
+        "height": 1600,
+        "thumbnailWidth": 540,
+        "thumbnailHeight": 720,
+        "alt": "Gyroplane Refinishing — glossy red finish",
+        "caption": "A front view of the glossy red finish around the nose and canopy."
+      },
+      "photos": [
+        {
+          "src": "/media/immutable/fd1b151c5c7cce7cad21ba2610f573decd776f437adcb52798bf1a88f662da45/fe465a3e-843c-43d9-8c3e-cd55c66baac5-1600.webp",
+          "thumbnail": "/media/immutable/c54e602f36caec478d818d6efc4943f545899bdb891d99e68cdd8aa6ae6e5825/fe465a3e-843c-43d9-8c3e-cd55c66baac5-720.webp",
+          "width": 1200,
+          "height": 1600,
+          "thumbnailWidth": 540,
+          "thumbnailHeight": 720,
+          "alt": "Gyroplane Refinishing",
+          "caption": "Front workshop view of the silver gyroplane with its cabin doors open."
+        },
+        {
+          "src": "/media/immutable/58e1a866432e26b12bc92e3edb98956d07cb1b1867a3e0525c4bb52440458a1e/1a5eb0fa-ebc4-49ed-8f00-47ec7b4e9e70-1600.webp",
+          "thumbnail": "/media/immutable/95adc449c269beaca9d6811eb05f92fa628c359a26256fe2fead30db7c0adbeb/1a5eb0fa-ebc4-49ed-8f00-47ec7b4e9e70-720.webp",
+          "width": 1200,
+          "height": 1600,
+          "thumbnailWidth": 540,
+          "thumbnailHeight": 720,
+          "alt": "Gyroplane Refinishing — side view",
+          "caption": "An angled workshop view of the silver gyroplane with the cabin doors closed."
+        },
+        {
+          "src": "/media/immutable/521faad4cb8b37f12481d8b3666cba1c393e10b0764a10036b74fab70828f677/a80ae765-e200-46d2-bc85-18452a89cd71-1600.webp",
+          "thumbnail": "/media/immutable/fb47cbc70f02b83b8c60f58113fd0ed2a57b901dc27128f097d1ffe9f53a8d5d/a80ae765-e200-46d2-bc85-18452a89cd71-720.webp",
+          "width": 1200,
+          "height": 1600,
+          "thumbnailWidth": 540,
+          "thumbnailHeight": 720,
+          "alt": "Gyroplane Refinishing — red paint in progress",
+          "caption": "A rear view of the red paint with protective masking still in place."
+        },
+        {
+          "src": "/media/immutable/84974fcff98d4fbd493a15c065fa06da76ab551d5940af973fba7b7860ab4598/2e734109-f415-4484-94a3-d6a10131c006-1600.webp",
+          "thumbnail": "/media/immutable/a68bf1f52ad2c551ddfd63baa042145867500613b3e971e6a59d982386fcf3bd/2e734109-f415-4484-94a3-d6a10131c006-720.webp",
+          "width": 1200,
+          "height": 1600,
+          "thumbnailWidth": 540,
+          "thumbnailHeight": 720,
+          "alt": "Gyroplane Refinishing — glossy red finish",
+          "caption": "A front view of the glossy red finish around the nose and canopy."
+        }
+      ],
+      "videos": []
+    },
+    {
+      "id": "industrial",
+      "title": "Industrial Coatings",
+      "category": "Industrial",
+      "description": "Protective coating and refinishing work.",
+      "cover": {
+        "src": "/media/immutable/f1c3545cba8dbf6bd67446f280577aa0ba8ba5b0acf25f9bf687162f44db0f4f/industrial3-1600.webp",
+        "thumbnail": "/media/immutable/e6be471c3a9347221ac85ba08d36c2b90e49d2a7bde0b764f2dbe8aa8d616d7f/industrial3-720.webp",
+        "width": 1200,
+        "height": 1600,
+        "thumbnailWidth": 540,
+        "thumbnailHeight": 720,
+        "alt": "Industrial equipment coatings",
+        "caption": "Industrial coating and refinishing work by LIDER SEA."
+      },
+      "photos": [
+        {
+          "src": "/media/immutable/a4d6c7e11dd37790f490e13335a2b6a1cb268186f0db51522714a4fa701363b1/industrial1-1600.webp",
+          "thumbnail": "/media/immutable/b0ae7b30ffb1eee67b5c767cbd90adad40537ab333cf61f40b0cd8480dfd1631/industrial1-720.webp",
+          "width": 1200,
+          "height": 1600,
+          "thumbnailWidth": 540,
+          "thumbnailHeight": 720,
+          "alt": "Industrial machinery refinishing",
+          "caption": "Industrial coating and refinishing work by LIDER SEA."
+        },
+        {
+          "src": "/media/immutable/db4bd5562467e402196471c282cc62a8cf83106d7ea0eb88e7e5b457e34583b1/industrial2-1600.webp",
+          "thumbnail": "/media/immutable/c22662fa2d5a3322ed48b4e6ec9bc63d7be3316982e4d3b6ee2a8efa8f125e64/industrial2-720.webp",
+          "width": 1200,
+          "height": 1600,
+          "thumbnailWidth": 540,
+          "thumbnailHeight": 720,
+          "alt": "Equipment and floor coating work",
+          "caption": "Industrial coating and refinishing work by LIDER SEA."
+        },
+        {
+          "src": "/media/immutable/f1c3545cba8dbf6bd67446f280577aa0ba8ba5b0acf25f9bf687162f44db0f4f/industrial3-1600.webp",
+          "thumbnail": "/media/immutable/e6be471c3a9347221ac85ba08d36c2b90e49d2a7bde0b764f2dbe8aa8d616d7f/industrial3-720.webp",
+          "width": 1200,
+          "height": 1600,
+          "thumbnailWidth": 540,
+          "thumbnailHeight": 720,
+          "alt": "Industrial equipment coatings",
+          "caption": "Industrial coating and refinishing work by LIDER SEA."
+        },
+        {
+          "src": "/media/immutable/b27fbd7e5127d243e5b4086bfb9d347ffd7c252c878a914a6e5557f60ba115d0/industrial4-1600.webp",
+          "thumbnail": "/media/immutable/f8338f93533a9df96622f08d0569015d71dc5dd44f49edb0f82e2628327f009d/industrial4-720.webp",
+          "width": 1200,
+          "height": 1600,
+          "thumbnailWidth": 540,
+          "thumbnailHeight": 720,
+          "alt": "Surface preparation and coating application",
+          "caption": "Industrial coating and refinishing work by LIDER SEA."
+        },
+        {
+          "src": "/media/immutable/a113f3b88d8cd04401eb865e5ced0f151e2ca769e918f06df3a69a2f3acf38d1/industrial6-1600.webp",
+          "thumbnail": "/media/immutable/2cb27092117ea643e5a51c680ebf5198fdf11f764c55780701f3dc1af27eaada/industrial6-720.webp",
+          "width": 1200,
+          "height": 1600,
+          "thumbnailWidth": 540,
+          "thumbnailHeight": 720,
+          "alt": "Protective coating work",
+          "caption": "Industrial coating and refinishing work by LIDER SEA."
+        }
+      ],
+      "videos": []
+    },
+    {
+      "id": "hull",
+      "title": "Hull Refinishing",
+      "category": "Painting & Refinishing",
+      "description": "Hull surface preparation and refinishing.",
+      "cover": {
+        "src": "/media/immutable/b014d00b1a9ca13d81eecf5b9f4bfe84b5eb653baa6a13783feb32119f610dab/hull-refinishing-1-1600.webp",
+        "thumbnail": "/media/immutable/ccb4d036e0e3b46a40f3f403288b4b41ff7c7a0473919315497cbd1ce92c21b9/hull-refinishing-1-720.webp",
+        "width": 1200,
+        "height": 1600,
+        "thumbnailWidth": 540,
+        "thumbnailHeight": 720,
+        "alt": "Hull Side",
+        "caption": ""
+      },
+      "photos": [
+        {
+          "src": "/media/immutable/b014d00b1a9ca13d81eecf5b9f4bfe84b5eb653baa6a13783feb32119f610dab/hull-refinishing-1-1600.webp",
+          "thumbnail": "/media/immutable/ccb4d036e0e3b46a40f3f403288b4b41ff7c7a0473919315497cbd1ce92c21b9/hull-refinishing-1-720.webp",
+          "width": 1200,
+          "height": 1600,
+          "thumbnailWidth": 540,
+          "thumbnailHeight": 720,
+          "alt": "Hull Side",
+          "caption": ""
+        },
+        {
+          "src": "/media/immutable/9ed5ac9d8751c78519db3fbf0036e1cb4bb6c624eae5ba973b1995b716892cfe/hull-refinishing-2-1600.webp",
+          "thumbnail": "/media/immutable/88c128a46b502db0109a1493f6d59ac056d17160904c00adde50f11e980a48f6/hull-refinishing-2-720.webp",
+          "width": 1200,
+          "height": 1600,
+          "thumbnailWidth": 540,
+          "thumbnailHeight": 720,
+          "alt": "Bow View",
+          "caption": ""
+        },
+        {
+          "src": "/media/immutable/996bd71bfdec2283027a624f696644f8dd35c751e1082c387531abaf9d911483/hull-refinishing-3-1600.webp",
+          "thumbnail": "/media/immutable/a9c5e1c113519102a6a67bab525e76b13b5a7f31000b895b191f2cf42b8be0ba/hull-refinishing-3-720.webp",
+          "width": 1600,
+          "height": 1200,
+          "thumbnailWidth": 720,
+          "thumbnailHeight": 540,
+          "alt": "Masked Cockpit",
+          "caption": ""
+        },
+        {
+          "src": "/media/immutable/b420e449f6c1961e7f8fa8dfbc20a3af49df2c0284e60564e9ab5777ca4082a5/hull-refinishing-4-1600.webp",
+          "thumbnail": "/media/immutable/e402c34837730bbad5955bd9dc24b4f67606c7adc403d83f6a4947f1d711089b/hull-refinishing-4-720.webp",
+          "width": 1600,
+          "height": 1200,
+          "thumbnailWidth": 720,
+          "thumbnailHeight": 540,
+          "alt": "Exposed Transom Core",
+          "caption": ""
+        },
+        {
+          "src": "/media/immutable/dc0a8b649eaf03f19c0673d92b25da054f57dfde7a6b3a689bd99d93814ce0a2/hull-refinishing-5-1600.webp",
+          "thumbnail": "/media/immutable/cc2aed749c9115724de2754a44920bf3963ce645b06a194dc761ba18ae93ca28/hull-refinishing-5-720.webp",
+          "width": 1600,
+          "height": 1200,
+          "thumbnailWidth": 720,
+          "thumbnailHeight": 540,
+          "alt": "Transom Exterior",
+          "caption": ""
+        }
+      ],
+      "videos": []
+    },
+    {
+      "id": "a547a691-2c88-4a94-86e8-ee77630e2394",
+      "title": "Bow damage before repair",
+      "category": "Fiberglass Repairs",
+      "description": "Close-up of the damaged bow before fiberglass repair.",
+      "cover": {
+        "src": "/media/immutable/06eb3d6f734d66eba85fa468a4520e79b64599fe3869448e4cd44f85940c9182/08075434-6ef9-4824-8e17-f40789cfd635-1600.webp",
+        "thumbnail": "/media/immutable/c0a99b862a806c2c37fe281ea97fcfb491a20e25851fd94a921f6e55c91d9c19/08075434-6ef9-4824-8e17-f40789cfd635-720.webp",
+        "width": 1600,
+        "height": 1200,
+        "thumbnailWidth": 720,
+        "thumbnailHeight": 540,
+        "alt": "Bow damage before repair",
+        "caption": "Close-up of the damaged bow before fiberglass repair."
+      },
+      "photos": [
+        {
+          "src": "/media/immutable/06eb3d6f734d66eba85fa468a4520e79b64599fe3869448e4cd44f85940c9182/08075434-6ef9-4824-8e17-f40789cfd635-1600.webp",
+          "thumbnail": "/media/immutable/c0a99b862a806c2c37fe281ea97fcfb491a20e25851fd94a921f6e55c91d9c19/08075434-6ef9-4824-8e17-f40789cfd635-720.webp",
+          "width": 1600,
+          "height": 1200,
+          "thumbnailWidth": 720,
+          "thumbnailHeight": 540,
+          "alt": "Bow damage before repair",
+          "caption": "Close-up of the damaged bow before fiberglass repair."
+        }
+      ],
+      "videos": []
+    },
+    {
+      "id": "2e6c12a1-325d-41f1-88dc-4db4a61f3196",
+      "title": "Finished bow repair",
+      "category": "Fiberglass Repairs",
+      "description": "Full bow view after the hull repair and refinishing.",
+      "cover": {
+        "src": "/media/immutable/c124e2039b100d666a92a6afc4b924d9c442e9349f57aa4f153df1bbdc0f1e3e/735e0deb-e324-4a4e-9962-c0c15ecc8173-1600.webp",
+        "thumbnail": "/media/immutable/f8147b20b1db30f876e8162b5a2a8a94c2a7526ba6796866b0014e415c39c83e/735e0deb-e324-4a4e-9962-c0c15ecc8173-720.webp",
+        "width": 1200,
+        "height": 1600,
+        "thumbnailWidth": 540,
+        "thumbnailHeight": 720,
+        "alt": "Finished bow repair",
+        "caption": "Full bow view after the hull repair and refinishing."
+      },
+      "photos": [
+        {
+          "src": "/media/immutable/c124e2039b100d666a92a6afc4b924d9c442e9349f57aa4f153df1bbdc0f1e3e/735e0deb-e324-4a4e-9962-c0c15ecc8173-1600.webp",
+          "thumbnail": "/media/immutable/f8147b20b1db30f876e8162b5a2a8a94c2a7526ba6796866b0014e415c39c83e/735e0deb-e324-4a4e-9962-c0c15ecc8173-720.webp",
+          "width": 1200,
+          "height": 1600,
+          "thumbnailWidth": 540,
+          "thumbnailHeight": 720,
+          "alt": "Finished bow repair",
+          "caption": "Full bow view after the hull repair and refinishing."
+        }
+      ],
+      "videos": []
+    },
+    {
+      "id": "735be594-645e-4929-9cfc-c4357d0159b1",
+      "title": "Fiberglass repair in progress",
+      "category": "Fiberglass Repairs",
+      "description": "Close-up of the opened fiberglass at the bow during repair.",
+      "cover": {
+        "src": "/media/immutable/681e94f9875895ae4d951f1f3ed81edc9f2ba017867708e572154c90f3044ced/ab787a4e-f5ae-4c9a-990f-9273bbb9de30-1600.webp",
+        "thumbnail": "/media/immutable/98dc64e09db8be3d8badcecd7124a4250b3efb06fc6430367e5c6bcf9f8276c5/ab787a4e-f5ae-4c9a-990f-9273bbb9de30-720.webp",
+        "width": 1200,
+        "height": 1600,
+        "thumbnailWidth": 540,
+        "thumbnailHeight": 720,
+        "alt": "Fiberglass repair in progress",
+        "caption": "Close-up of the opened fiberglass at the bow during repair."
+      },
+      "photos": [
+        {
+          "src": "/media/immutable/681e94f9875895ae4d951f1f3ed81edc9f2ba017867708e572154c90f3044ced/ab787a4e-f5ae-4c9a-990f-9273bbb9de30-1600.webp",
+          "thumbnail": "/media/immutable/98dc64e09db8be3d8badcecd7124a4250b3efb06fc6430367e5c6bcf9f8276c5/ab787a4e-f5ae-4c9a-990f-9273bbb9de30-720.webp",
+          "width": 1200,
+          "height": 1600,
+          "thumbnailWidth": 540,
+          "thumbnailHeight": 720,
+          "alt": "Fiberglass repair in progress",
+          "caption": "Close-up of the opened fiberglass at the bow during repair."
+        }
+      ],
+      "videos": []
+    },
+    {
+      "id": "955e4510-05e5-4bb9-b6ab-f110d95cf276",
+      "title": "Finished fiberglass bow rebuild",
+      "category": "Fiberglass Repairs",
+      "description": "The rebuilt bow after shaping and refinishing.",
+      "cover": {
+        "src": "/media/immutable/2f60f0811302c99b84cbadcfa0d9e9387c75e211edd31ca3e01710a6cccd1bc6/6f933256-8906-409f-9cfc-44932b6e8179-1600.webp",
+        "thumbnail": "/media/immutable/99c8cead477590ff0376f6a51805ef5a08a360b51d554e3878d75eff95b00488/6f933256-8906-409f-9cfc-44932b6e8179-720.webp",
+        "width": 1200,
+        "height": 1600,
+        "thumbnailWidth": 540,
+        "thumbnailHeight": 720,
+        "alt": "Finished fiberglass bow rebuild",
+        "caption": "The rebuilt bow after shaping and refinishing."
+      },
+      "photos": [
+        {
+          "src": "/media/immutable/2f60f0811302c99b84cbadcfa0d9e9387c75e211edd31ca3e01710a6cccd1bc6/6f933256-8906-409f-9cfc-44932b6e8179-1600.webp",
+          "thumbnail": "/media/immutable/99c8cead477590ff0376f6a51805ef5a08a360b51d554e3878d75eff95b00488/6f933256-8906-409f-9cfc-44932b6e8179-720.webp",
+          "width": 1200,
+          "height": 1600,
+          "thumbnailWidth": 540,
+          "thumbnailHeight": 720,
+          "alt": "Finished fiberglass bow rebuild",
+          "caption": "The rebuilt bow after shaping and refinishing."
+        }
+      ],
+      "videos": []
+    },
+    {
+      "id": "e3c066ff-f77c-45de-86ae-dce075f50307",
+      "title": "Stern fiberglass damage before repair",
+      "category": "Fiberglass Repairs",
+      "description": "Exposed and broken fiberglass beside the sterndrive before repair.",
+      "cover": {
+        "src": "/media/immutable/cc9573f4da7ab2f35f98b189bd01624f71cb01ab19099e9955a09dfc0e119af0/e946c169-7476-483e-a9da-79451698d610-1600.webp",
+        "thumbnail": "/media/immutable/cf5aac95950d7533fbe867dbdb3e85d134bc5e6cfca0543f1fb2b282a0439b4c/e946c169-7476-483e-a9da-79451698d610-720.webp",
+        "width": 1200,
+        "height": 1600,
+        "thumbnailWidth": 540,
+        "thumbnailHeight": 720,
+        "alt": "Stern fiberglass damage before repair",
+        "caption": "Exposed and broken fiberglass beside the sterndrive before repair."
+      },
+      "photos": [
+        {
+          "src": "/media/immutable/cc9573f4da7ab2f35f98b189bd01624f71cb01ab19099e9955a09dfc0e119af0/e946c169-7476-483e-a9da-79451698d610-1600.webp",
+          "thumbnail": "/media/immutable/cf5aac95950d7533fbe867dbdb3e85d134bc5e6cfca0543f1fb2b282a0439b4c/e946c169-7476-483e-a9da-79451698d610-720.webp",
+          "width": 1200,
+          "height": 1600,
+          "thumbnailWidth": 540,
+          "thumbnailHeight": 720,
+          "alt": "Stern fiberglass damage before repair",
+          "caption": "Exposed and broken fiberglass beside the sterndrive before repair."
+        }
+      ],
+      "videos": []
+    },
+    {
+      "id": "345b7c61-4ac6-4ad7-b82c-bdfdff6966bd",
+      "title": "Finished blue pool coating",
+      "category": "Custom Work",
+      "description": "The finished blue coating across the fiberglass pool walls and floor.",
+      "cover": {
+        "src": "/media/immutable/687bddbfb0c53db4d7d5430b55cfc1c7d93c75ebf2d4989d77c8e8eecb5fb5e3/f47dad85-c9d1-4f2f-9328-84a538920964-1600.webp",
+        "thumbnail": "/media/immutable/abd057049ed69a6f3717edd05969d762f766b3d38068a9c0347fc5da289f5c13/f47dad85-c9d1-4f2f-9328-84a538920964-720.webp",
+        "width": 1200,
+        "height": 1600,
+        "thumbnailWidth": 540,
+        "thumbnailHeight": 720,
+        "alt": "Finished blue pool coating",
+        "caption": "The finished blue coating across the fiberglass pool walls and floor."
+      },
+      "photos": [
+        {
+          "src": "/media/immutable/687bddbfb0c53db4d7d5430b55cfc1c7d93c75ebf2d4989d77c8e8eecb5fb5e3/f47dad85-c9d1-4f2f-9328-84a538920964-1600.webp",
+          "thumbnail": "/media/immutable/abd057049ed69a6f3717edd05969d762f766b3d38068a9c0347fc5da289f5c13/f47dad85-c9d1-4f2f-9328-84a538920964-720.webp",
+          "width": 1200,
+          "height": 1600,
+          "thumbnailWidth": 540,
+          "thumbnailHeight": 720,
+          "alt": "Finished blue pool coating",
+          "caption": "The finished blue coating across the fiberglass pool walls and floor."
+        }
+      ],
+      "videos": []
+    },
+    {
+      "id": "74fe4ee4-0b66-4a56-b12c-df6fa10012a3",
+      "title": "Nonskid deck refinishing",
+      "category": "Painting & Refinishing",
+      "description": "The white nonskid deck finish with protective masking still in place.",
+      "cover": {
+        "src": "/media/immutable/257d5b491e3f2a1459dc4041d4715695c9666b935f654a026b4c21c52f79c1d7/c1a93a0d-b301-4de3-aeab-87866e4719c9-1600.webp",
+        "thumbnail": "/media/immutable/3958ba8240f6b67bcef3d4bd5edc022ebec0056ea6d5f5102c1933d6a3265fe4/c1a93a0d-b301-4de3-aeab-87866e4719c9-720.webp",
+        "width": 1200,
+        "height": 1600,
+        "thumbnailWidth": 540,
+        "thumbnailHeight": 720,
+        "alt": "Nonskid deck refinishing",
+        "caption": "The white nonskid deck finish with protective masking still in place."
+      },
+      "photos": [
+        {
+          "src": "/media/immutable/257d5b491e3f2a1459dc4041d4715695c9666b935f654a026b4c21c52f79c1d7/c1a93a0d-b301-4de3-aeab-87866e4719c9-1600.webp",
+          "thumbnail": "/media/immutable/3958ba8240f6b67bcef3d4bd5edc022ebec0056ea6d5f5102c1933d6a3265fe4/c1a93a0d-b301-4de3-aeab-87866e4719c9-720.webp",
+          "width": 1200,
+          "height": 1600,
+          "thumbnailWidth": 540,
+          "thumbnailHeight": 720,
+          "alt": "Nonskid deck refinishing",
+          "caption": "The white nonskid deck finish with protective masking still in place."
+        }
+      ],
+      "videos": []
+    },
+    {
+      "id": "01466f77-b96b-4a7e-8cb7-c3a6269fc873",
+      "title": "Sailboat hull painting in progress",
+      "category": "Painting & Refinishing",
+      "description": "Blue paint going onto the sailboat hull with the deck edge masked.",
+      "cover": {
+        "src": "/media/immutable/b2a6c16fd03300fbba8d5c79a202b197ecf99531f464f9edf4149266e9a9716f/bdcd5054-15d0-4891-9717-5691636fd210-1600.webp",
+        "thumbnail": "/media/immutable/b2a6c16fd03300fbba8d5c79a202b197ecf99531f464f9edf4149266e9a9716f/bdcd5054-15d0-4891-9717-5691636fd210-1600.webp",
+        "width": 604,
+        "height": 453,
+        "thumbnailWidth": 604,
+        "thumbnailHeight": 453,
+        "alt": "Sailboat hull painting in progress",
+        "caption": "Blue paint going onto the sailboat hull with the deck edge masked."
+      },
+      "photos": [
+        {
+          "src": "/media/immutable/b2a6c16fd03300fbba8d5c79a202b197ecf99531f464f9edf4149266e9a9716f/bdcd5054-15d0-4891-9717-5691636fd210-1600.webp",
+          "thumbnail": "/media/immutable/b2a6c16fd03300fbba8d5c79a202b197ecf99531f464f9edf4149266e9a9716f/bdcd5054-15d0-4891-9717-5691636fd210-1600.webp",
+          "width": 604,
+          "height": 453,
+          "thumbnailWidth": 604,
+          "thumbnailHeight": 453,
+          "alt": "Sailboat hull painting in progress",
+          "caption": "Blue paint going onto the sailboat hull with the deck edge masked."
+        }
+      ],
+      "videos": []
+    }
+  ]
+}

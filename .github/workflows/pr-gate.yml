@@ -213,14 +213,14 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
         with:
-          go-version: '1.26.10'
+          go-version: '1.26.12'
           check-latest: false
           cache: false
       - name: Verify application toolchain
         run: |
           test "$(node --version)" = "v24.22.1"
           test "$(npm --version)" = "11.19.1"
-          test "$(go env GOVERSION)" = "go1.26.10"
+          test "$(go env GOVERSION)" = "go1.26.12"
       - name: Build and check Svelte
         id: frontend_tests
         working-directory: frontend
@@ -250,6 +250,14 @@ jobs:
           go vet ./...
           CGO_ENABLED=0 go test ./...
           go test -race ./...
+      - name: Install checksum-pinned media verification tools
+        # This CI-only toolchain exercises generated sentinel fixtures.
+        # Production media is never generated or stored by the workflow.
+        run: ./scripts/ci/install-tools.sh media
+      - name: Check offline media publishing invariants
+        # A separate step receives the verified installer path via GITHUB_PATH.
+        # Missing prerequisites fail the suite; integrity checks never skip.
+        run: python3 -I -B -m unittest discover -s scripts/media -p 'test_*.py' -v
       - name: Enforce and report Go test coverage
         id: go_coverage
         env:
@@ -310,6 +318,8 @@ jobs:
           helm template smoke chart --kube-version v1.36.0 >/dev/null
       - name: The ingress policy must pin one peer by its full identity
         run: ./scripts/ci/chart-ingress-pin.sh
+      - name: Media storage must remain opt-in and read-only
+        run: python3 -I -B -m unittest discover -s scripts/ci -p 'test_chart_media.py' -v
       - name: The egress deny must be unrepresentable, and must bind the workload
         # The ingress pin above scopes itself to `spec.ingress` BY
         # CONSTRUCTION, so nothing it does can notice `- Egress` leaving

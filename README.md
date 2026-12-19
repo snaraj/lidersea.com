@@ -8,9 +8,9 @@
 [![Go version](https://img.shields.io/github/go-mod/go-version/snaraj/lidersea.com)](go.mod)
 [![License: MIT](https://img.shields.io/github/license/snaraj/lidersea.com)](LICENSE)
 
-The web home of Lidersea — luxury yacht maintenance, customization, and
-detailing. This site is built to the same standard as the craft it
-represents: a Svelte frontend embedded into a single dependency-free Go
+The web home of LIDER SEA, a family-owned marine fiberglass repair,
+painting, refinishing and custom-work business serving Maryland’s Eastern
+Shore, the Mid-Atlantic and Florida. A Svelte frontend is embedded into a single dependency-free Go
 binary, shipped as a distroless multi-arch container and a Helm chart,
 deployed by digest behind Cloudflare.
 
@@ -36,6 +36,13 @@ disabled), an env-gated immutable-media path, and `/livez` + `/readyz`
 probes on port 8080 — every response under the origin's security-header
 baseline (CSP included), all with no runtime dependency beyond the Go
 standard library.
+
+The portfolio groups the business’s own photographs and videos by work type.
+Large media stays outside Git and the application image, on separately
+provisioned storage mounted read-only. The origin stamps media availability
+into the document so a disabled deployment shows an honest unavailable state
+and contact options. See [portfolio delivery](docs/portfolio.md) and the
+[offline media recipe](scripts/media/README.md).
 
 Public traffic is HTTPS-only: TLS terminates at the Cloudflare edge, and
 the tunnel carries plain HTTP to an origin that is never itself publicly
@@ -73,7 +80,7 @@ defaulted:
     cd frontend && npx playwright install chromium firefox webkit && \
       LIDERSEA_SMOKE_BINARY=/tmp/lidersea-server npm run smoke
 
-Toolchain pins live in CI (`node 24.22.1`, `npm 11.19.1`, `go 1.26.10`);
+Toolchain pins live in CI (`node 24.22.1`, `npm 11.19.1`, `go 1.26.12`);
 CI is authoritative.
 
 ## Releases

@@ -15,6 +15,10 @@ import (
 	"github.com/snaraj/lidersea.com/internal/theme"
 )
 
+// mediaCapabilityAttribute is an origin-stamped display hint, never an
+// authorization input. A visitor cannot enable serving by changing the DOM.
+const mediaCapabilityAttribute = "data-portfolio-media"
+
 // Request body caps for the gated write routes, far below the transport's
 // tolerance: a review is a paragraph and an estimate is at most one hundred
 // short lines, so anything larger is not a client.
@@ -40,6 +44,12 @@ var ratingsStatus = map[ratings.Freshness]surface.Status{
 // persistence is not, and the response says so instead of pretending to
 // accept the submission.
 const reviewStorageUnavailableReason = "review storage is not configured; submissions are not persisted yet"
+
+// Read surfaces with only domain fixtures must not imply published content.
+const (
+	boardContentUnavailableReason  = "verified portfolio board content is not configured"
+	reviewContentUnavailableReason = "verified client reviews are not configured"
+)
 
 // The edge's scheme declaration and the two exact tokens the origin acts on.
 // This is the origin's only use of forwarded metadata, and it is fail-closed
@@ -122,5 +132,11 @@ type apiHandler struct {
 // reviewWriteUnavailable is the data payload of the honest 503 the review
 // write path returns while no persistence exists.
 type reviewWriteUnavailable struct {
+	Reason string `json:"reason"`
+}
+
+// surfaceReadUnavailable carries only an explanation, never sample content,
+// aggregates, media URLs, or a pagination cursor.
+type surfaceReadUnavailable struct {
 	Reason string `json:"reason"`
 }

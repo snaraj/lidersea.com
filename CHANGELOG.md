@@ -7,6 +7,24 @@ Git, image, and GitHub Release tags use the exact plain `vX.Y.Z` form.
 
 ## [Unreleased]
 
+## [0.1.50] - 2026-12-18
+
+### Security
+
+- Rebuild with Go 1.26.12 and Vite 8.3.7 to address current HIGH and CRITICAL findings in the prior build dependencies, preserving existing security gates.
+
+### Added
+
+- A photo-led marine portfolio with service filters, full-photo and on-demand video galleries, regional calling links, and a validated email quote builder with a copy fallback.
+- Offline, reproducible preparation of the business’s own media into digest-addressed files outside Git and the application image.
+- Opt-in read-only access to the platform-owned media claim, with bounded concurrency and an origin-stamped unavailable state when media is disabled.
+- Functional gallery/contact browser checks, mandatory media integrity checks, and restrictive media chart tests.
+
+### Fixed
+
+- Stop exposing sample testimonials and sample work through the legacy reviews and board APIs; both now explain their unavailable state without fabricated data. The empty ratings footer no longer implies verified external profiles.
+- Preserve keyboard focus and stop video playback when a gallery closes or hands off to the quote form.
+
 ## [0.1.49] - 2026-10-21
 
 ### Security

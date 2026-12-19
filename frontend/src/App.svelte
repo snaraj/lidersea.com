@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
+  import Portfolio from './Portfolio.svelte';
 
   /*
     Theme switching, client side. The origin already decided the theme for
@@ -141,7 +142,7 @@
 <svelte:head>
   <meta
     name="description"
-    content="lidersea.com is getting ready. Please check back soon."
+    content="Family-owned marine fiberglass repair, painting and custom work. Explore LIDER SEA photo and video galleries, then tell us about your project."
   />
 </svelte:head>
 
@@ -151,8 +152,11 @@
   }}
 />
 
+<a class="skip-link" href="#work">Skip to work</a>
 <div class="shell">
   <header class="chrome">
+    <a class="brand" href="#page-title" aria-label="LIDER SEA home">LIDER SEA</a>
+    <a class="header-call quiet-button" href="tel:+14109824033">410-982-4033</a>
     <div class="theme-menu" bind:this={menu}>
       <button
         type="button"
@@ -190,14 +194,11 @@
   </header>
 
   <main aria-labelledby="page-title">
-    <div class="message">
-      <h1 id="page-title">Hello World!</h1>
-      <p>Website coming soon!</p>
-    </div>
+    <Portfolio />
   </main>
 
   <footer class="ratings" aria-labelledby="ratings-title" data-ratings-state={ratingsState}>
-    <h2 class="ratings__title" id="ratings-title">Where clients rate us</h2>
+    <h2 class="ratings__title" id="ratings-title">Client ratings</h2>
 
     {#if ratingsState === 'loading'}
       <p class="ratings__note">Loading ratings…</p>
@@ -206,7 +207,7 @@
     {:else}
       {#if ratings.summary.published === 0}
         <p class="ratings__note">
-          No ratings collected yet — these are the platforms we publish on.
+          No ratings collected yet.
         </p>
       {:else}
         <p class="ratings__note">

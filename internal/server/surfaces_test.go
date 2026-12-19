@@ -56,7 +56,7 @@ func getSurface(t *testing.T, siteHandler http.Handler, path string) *httptest.R
 
 // decodeEnvelope asserts the response is a well-formed surface envelope and
 // returns it.
-func decodeEnvelope(t *testing.T, response *httptest.ResponseRecorder, wantID, wantKind string) envelopeShape {
+func decodeEnvelope(t *testing.T, response *httptest.ResponseRecorder, wantID, wantKind, wantStatus string) envelopeShape {
 	t.Helper()
 	if response.Code != http.StatusOK {
 		t.Fatalf("surface status = %d, body %q", response.Code, response.Body.String())
@@ -71,7 +71,7 @@ func decodeEnvelope(t *testing.T, response *httptest.ResponseRecorder, wantID, w
 	if env.Schema != "surface/v1" || env.ID != wantID || env.Kind != wantKind {
 		t.Errorf("envelope identity = %q %q %q, want surface/v1 %s %s", env.Schema, env.ID, env.Kind, wantID, wantKind)
 	}
-	if env.Title == "" || env.Status != "ok" {
+	if env.Title == "" || env.Status != wantStatus {
 		t.Errorf("envelope title/status = %q %q", env.Title, env.Status)
 	}
 	if _, err := time.Parse(time.RFC3339, env.GeneratedAt); err != nil {
@@ -80,136 +80,103 @@ func decodeEnvelope(t *testing.T, response *httptest.ResponseRecorder, wantID, w
 	return env
 }
 
-// TestBoardSurfaceServesEnvelopedPages walks GET /api/board's cursor chain
-// over HTTP: every page is an enveloped media-mosaic/v1 payload within the
-// byte budget, pages carry the fixed generation instant that keeps their
-// ETags stable, and the walk terminates with full coverage.
-func TestBoardSurfaceServesEnvelopedPages(t *testing.T) {
-	siteHandler := testHandler(t)
-	seen := map[string]bool{}
-	path := surface.Board.Route
-	pages := 0
-	for {
-		response := getSurface(t, siteHandler, path)
-		env := decodeEnvelope(t, response, "board", "media-mosaic/v1")
-		if response.Body.Len() > boardPageBudgetBytes {
-			t.Errorf("board page %d is %d bytes, over the %d budget", pages, response.Body.Len(), boardPageBudgetBytes)
-		}
-		if got := response.Header().Get("Cache-Control"); got != "no-cache" {
-			t.Errorf("board Cache-Control = %q, want no-cache", got)
-		}
-		var data struct {
-			Blocks []struct {
-				ID   string `json:"id"`
-				Kind string `json:"kind"`
-			} `json:"blocks"`
-			NextCursor string `json:"nextCursor"`
-		}
-		if err := json.Unmarshal(env.Data, &data); err != nil {
-			t.Fatalf("board data does not decode: %v", err)
-		}
-		for _, block := range data.Blocks {
-			if seen[block.ID] {
-				t.Errorf("block %q served on two pages", block.ID)
-			}
-			seen[block.ID] = true
-		}
-		pages++
-		if data.NextCursor == "" {
-			break
-		}
-		if pages > 10 {
-			t.Fatal("cursor chain did not terminate")
-		}
-		path = surface.Board.Route + "?cursor=" + data.NextCursor
+// assertUnavailableRead requires an explicit unavailable envelope containing
+// only a reason, never domain fixtures, aggregates, media URLs or cursors.
+func assertUnavailableRead(t *testing.T, response *httptest.ResponseRecorder, id, kind string, budget int) {
+	t.Helper()
+	env := decodeEnvelope(t, response, id, kind, "unavailable")
+	assertBaselineHeaders(t, id+" unavailable read", response)
+	if response.Body.Len() > budget {
+		t.Errorf("%s response is %d bytes, over the %d budget", id, response.Body.Len(), budget)
 	}
-	if pages < 2 {
-		t.Errorf("board served %d page(s); the sample must exercise the cursor", pages)
+	if got := response.Header().Get("Cache-Control"); got != "no-cache" {
+		t.Errorf("%s Cache-Control = %q, want no-cache", id, got)
 	}
-	if len(seen) == 0 {
-		t.Fatal("board walk yielded no blocks")
+	var data map[string]json.RawMessage
+	if err := json.Unmarshal(env.Data, &data); err != nil {
+		t.Fatalf("%s unavailable data does not decode: %v", id, err)
+	}
+	var reason string
+	if err := json.Unmarshal(data["reason"], &reason); err != nil || !strings.Contains(reason, "not configured") {
+		t.Errorf("%s must explain its unavailable content, got %q (%v)", id, reason, err)
+	}
+	if len(data) != 1 {
+		t.Errorf("%s unavailable data contains payload beyond its reason: %s", id, env.Data)
+	}
+	if env.GeneratedAt != (time.Time{}).Format(time.RFC3339) {
+		t.Errorf("%s unavailable content claims a publication instant: %q", id, env.GeneratedAt)
 	}
 }
 
-// TestBoardSurfaceCacheIdentity proves the sample board revalidates like
-// every other resource on this origin: a stable digest ETag and a 304 on
-// replay, which only holds because sample envelopes carry a fixed
-// generatedAt instead of a per-request clock read.
-func TestBoardSurfaceCacheIdentity(t *testing.T) {
+// TestBoardSurfaceUnavailable keeps fixture pagination in the pure domain
+// suite while proving no sample work or continuation cursor reaches HTTP.
+func TestBoardSurfaceUnavailable(t *testing.T) {
 	siteHandler := testHandler(t)
-	first := getSurface(t, siteHandler, surface.Board.Route)
-	etag := first.Header().Get("ETag")
-	if len(etag) != 66 || !strings.HasPrefix(etag, `"`) {
-		t.Fatalf("board ETag = %q, want a quoted sha256 digest", etag)
+	for _, path := range []string{surface.Board.Route, surface.Board.Route + "?cursor="} {
+		assertUnavailableRead(t, getSurface(t, siteHandler, path), "board", "media-mosaic/v1", boardPageBudgetBytes)
 	}
-	second := getSurface(t, siteHandler, surface.Board.Route)
-	if second.Header().Get("ETag") != etag {
-		t.Fatalf("board ETag changed between identical requests: %q then %q", etag, second.Header().Get("ETag"))
-	}
-	revalidate := httptest.NewRequest(http.MethodGet, surface.Board.Route, nil)
-	revalidate.Header.Set("If-None-Match", etag)
-	response := httptest.NewRecorder()
-	siteHandler.ServeHTTP(response, revalidate)
-	if response.Code != http.StatusNotModified || response.Body.Len() != 0 {
-		t.Errorf("revalidation = %d with %d bytes, want empty 304", response.Code, response.Body.Len())
+}
+
+// TestSurfaceReadCacheIdentity proves unavailable content keeps stable ETags
+// and empty conditional responses for both reads instead of stamping "now".
+func TestSurfaceReadCacheIdentity(t *testing.T) {
+	siteHandler := testHandler(t)
+	for _, path := range []string{surface.Board.Route, surface.Reviews.Route} {
+		t.Run(path, func(t *testing.T) {
+			first := getSurface(t, siteHandler, path)
+			etag := first.Header().Get("ETag")
+			if len(etag) != 66 || !strings.HasPrefix(etag, `"`) || !strings.HasSuffix(etag, `"`) {
+				t.Fatalf("ETag = %q, want a quoted sha256 digest", etag)
+			}
+			second := getSurface(t, siteHandler, path)
+			if second.Header().Get("ETag") != etag || second.Body.String() != first.Body.String() {
+				t.Fatal("identical reads changed their payload or cache identity")
+			}
+			for _, method := range []string{http.MethodGet, http.MethodHead} {
+				revalidate := httptest.NewRequest(method, path, nil)
+				revalidate.Header.Set("If-None-Match", etag)
+				revalidate.Header.Set("X-Forwarded-Proto", "https")
+				response := httptest.NewRecorder()
+				siteHandler.ServeHTTP(response, revalidate)
+				if response.Code != http.StatusNotModified || response.Body.Len() != 0 {
+					t.Errorf("%s revalidation = %d with %d bytes, want empty 304", method, response.Code, response.Body.Len())
+				}
+				if response.Header().Get("ETag") != etag || response.Header().Get("Cache-Control") != "no-cache" {
+					t.Errorf("%s revalidation lost cache identity: %v", method, response.Header())
+				}
+				assertBaselineHeaders(t, path+" "+method+" revalidation", response)
+			}
+		})
 	}
 }
 
 // TestBoardSurfaceRejectsUnknownCursor keeps the one client input strict: a
 // cursor no page ever issued is a 400 that echoes nothing back.
 func TestBoardSurfaceRejectsUnknownCursor(t *testing.T) {
-	response := getSurface(t, testHandler(t), surface.Board.Route+"?cursor=fabricated")
-	if response.Code != http.StatusBadRequest {
-		t.Fatalf("unknown cursor status = %d, want 400", response.Code)
+	fixture, err := board.Page("")
+	if err != nil || fixture.NextCursor == "" {
+		t.Fatalf("sample fixture must exercise pagination: %v", err)
 	}
-	if body := response.Body.String(); strings.Contains(body, "fabricated") {
-		t.Errorf("400 body echoes client input: %q", body)
+	for _, cursor := range []string{"fabricated", fixture.NextCursor} {
+		t.Run(cursor, func(t *testing.T) {
+			response := getSurface(t, testHandler(t), surface.Board.Route+"?cursor="+cursor)
+			if response.Code != http.StatusBadRequest {
+				t.Fatalf("unknown cursor status = %d, want 400", response.Code)
+			}
+			if body := response.Body.String(); strings.Contains(body, cursor) {
+				t.Errorf("400 body echoes client input: %q", body)
+			}
+			assertBaselineHeaders(t, "unknown cursor", response)
+		})
 	}
 }
 
-// TestReviewsSurfaceServesAggregateAndList pins GET /api/reviews: an
-// enveloped reviews/v1 payload within budget whose server-computed aggregate
-// matches the served list exactly.
-func TestReviewsSurfaceServesAggregateAndList(t *testing.T) {
-	siteHandler := testHandler(t)
-	response := getSurface(t, siteHandler, surface.Reviews.Route)
-	env := decodeEnvelope(t, response, "reviews", "reviews/v1")
-	if response.Body.Len() > reviewsPageBudgetBytes {
-		t.Errorf("reviews page is %d bytes, over the %d budget", response.Body.Len(), reviewsPageBudgetBytes)
-	}
-	var data struct {
-		Aggregate struct {
-			Count     int     `json:"count"`
-			Average   float64 `json:"average"`
-			Histogram [5]int  `json:"histogram"`
-		} `json:"aggregate"`
-		Reviews []struct {
-			Rating int    `json:"rating"`
-			Source string `json:"source"`
-		} `json:"reviews"`
-	}
-	if err := json.Unmarshal(env.Data, &data); err != nil {
-		t.Fatalf("reviews data does not decode: %v", err)
-	}
-	if data.Aggregate.Count != len(data.Reviews) || data.Aggregate.Count == 0 {
-		t.Fatalf("aggregate count %d for %d reviews", data.Aggregate.Count, len(data.Reviews))
-	}
-	histogramTotal, sum := 0, 0
-	for _, n := range data.Aggregate.Histogram {
-		histogramTotal += n
-	}
-	for _, review := range data.Reviews {
-		if review.Rating < 1 || review.Rating > 5 || review.Source != "first-party" {
-			t.Errorf("served review out of contract: %+v", review)
-		}
-		sum += review.Rating
-	}
-	if histogramTotal != data.Aggregate.Count {
-		t.Errorf("histogram sums to %d, want %d", histogramTotal, data.Aggregate.Count)
-	}
-	tenths := (sum*10 + data.Aggregate.Count/2) / data.Aggregate.Count
-	if want := float64(tenths) / 10; data.Aggregate.Average != want {
-		t.Errorf("average = %v, want the server's integer-tenths %v", data.Aggregate.Average, want)
+// TestReviewsSurfaceUnavailable prevents sample testimonials and their
+// aggregate from being presented as real reviews, including with writes open.
+func TestReviewsSurfaceUnavailable(t *testing.T) {
+	for _, enabled := range []bool{false, true} {
+		siteHandler := gatedHandler(t, Config{ReviewsWriteEnabled: enabled})
+		assertUnavailableRead(t, getSurface(t, siteHandler, surface.Reviews.Route), "reviews", "reviews/v1", reviewsPageBudgetBytes)
 	}
 }
 
@@ -224,6 +191,7 @@ func TestDefaultBuildKeepsUngrantedRoutesInvisible(t *testing.T) {
 		"unknown api path":        "/api/nope",
 		"api root":                "/api/",
 		"board subpath":           "/api/board/extra",
+		"reviews subpath":         "/api/reviews/extra",
 		"estimates gated off":     surface.Estimates.Route,
 		"media disabled":          sampleMediaPath,
 		"media root disabled":     "/media/immutable/",
@@ -309,11 +277,14 @@ func TestSurfaceHeadMatchesGet(t *testing.T) {
 	for _, path := range []string{surface.Board.Route, surface.Reviews.Route, surface.Ratings.Route} {
 		full := getSurface(t, siteHandler, path)
 		head := httptest.NewRecorder()
-		siteHandler.ServeHTTP(head, httptest.NewRequest(http.MethodHead, path, nil))
+		request := httptest.NewRequest(http.MethodHead, path, nil)
+		request.Header.Set("X-Forwarded-Proto", "https")
+		siteHandler.ServeHTTP(head, request)
+		assertBaselineHeaders(t, path+" HEAD", head)
 		if head.Code != http.StatusOK || head.Body.Len() != 0 {
 			t.Errorf("HEAD %s = %d with %d bytes", path, head.Code, head.Body.Len())
 		}
-		for _, name := range []string{"Content-Type", "ETag", "Cache-Control"} {
+		for _, name := range []string{"Content-Type", "Content-Length", "ETag", "Cache-Control"} {
 			if head.Header().Get(name) != full.Header().Get(name) {
 				t.Errorf("HEAD %s %s does not match GET", path, name)
 			}

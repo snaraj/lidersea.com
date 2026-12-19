@@ -73,98 +73,96 @@ func postSurface(t *testing.T, base, path, contentType, body string) (*http.Resp
 	return response, payload
 }
 
-// TestVisitorReadsTheSurfaces is the default-build reader's story: the board
-// arrives as enveloped pages whose cursor chain the visitor follows to the
-// end, a repeat visit revalidates to a cheap 304, the reviews aggregate
-// reads coherently, and everything the zero configuration does not grant —
-// unknown surfaces, the gated estimates route, the media class, every
-// mutation — answers exactly as opaquely as the shell does.
+// TestVisitorReadsTheSurfaces is the default-build reader's story: board and
+// reviews honestly report unavailable without fabricated content, HEAD and
+// cached revisits retain their protocol contracts, and ungranted routes and
+// mutations remain opaque. Domain fixture behavior stays in the pure suites.
 func TestVisitorReadsTheSurfaces(t *testing.T) {
 	base, runResult := bootScenario(t)
 	session := testsupport.NewVisitor(t, base)
 
-	t.Run("the board arrives page by page under one envelope", func(t *testing.T) {
-		visitor := session.On(t)
-		path := "/api/board"
-		seen := map[string]bool{}
-		pages := 0
-		for {
+	for id, kind := range map[string]string{"board": "media-mosaic/v1", "reviews": "reviews/v1"} {
+		t.Run(id+" reports unavailable without sample content", func(t *testing.T) {
+			visitor := session.On(t)
+			path := "/api/" + id
 			response := visitor.Navigate(path)
 			if response.StatusCode != http.StatusOK {
 				t.Fatalf("GET %s = %d", path, response.StatusCode)
 			}
 			var envelope struct {
-				Schema string `json:"schema"`
-				Kind   string `json:"kind"`
-				Status string `json:"status"`
-				Data   struct {
-					Blocks []struct {
-						ID string `json:"id"`
-					} `json:"blocks"`
-					NextCursor string `json:"nextCursor"`
-				} `json:"data"`
+				Schema string                     `json:"schema"`
+				ID     string                     `json:"id"`
+				Kind   string                     `json:"kind"`
+				Status string                     `json:"status"`
+				Data   map[string]json.RawMessage `json:"data"`
 			}
 			if err := json.Unmarshal(response.Body, &envelope); err != nil {
-				t.Fatalf("board page does not decode: %v", err)
+				t.Fatalf("%s envelope does not decode: %v", id, err)
 			}
-			if envelope.Schema != "surface/v1" || envelope.Kind != "media-mosaic/v1" || envelope.Status != "ok" {
-				t.Fatalf("board envelope = %+v", envelope)
+			if envelope.Schema != "surface/v1" || envelope.ID != id || envelope.Kind != kind || envelope.Status != "unavailable" {
+				t.Fatalf("%s envelope = %+v", id, envelope)
 			}
-			for _, block := range envelope.Data.Blocks {
-				if seen[block.ID] {
-					t.Errorf("block %q served on two pages", block.ID)
+			var reason string
+			if err := json.Unmarshal(envelope.Data["reason"], &reason); err != nil || !strings.Contains(reason, "not configured") {
+				t.Errorf("%s must explain its unavailable content, got %q (%v)", id, reason, err)
+			}
+			if len(envelope.Data) != 1 {
+				t.Errorf("%s unavailable data exposes content beyond its reason: %s", id, response.Body)
+			}
+			if got := response.Header.Get("Cache-Control"); got != "no-cache" {
+				t.Errorf("GET %s Cache-Control = %q, want no-cache", path, got)
+			}
+			if got := response.Header.Get("Content-Type"); got != "application/json; charset=utf-8" {
+				t.Errorf("GET %s Content-Type = %q", path, got)
+			}
+			etag := response.Header.Get("ETag")
+			if len(etag) != 66 || !strings.HasPrefix(etag, `"`) || !strings.HasSuffix(etag, `"`) {
+				t.Fatalf("GET %s ETag = %q, want a quoted digest", path, etag)
+			}
+
+			request, err := http.NewRequest(http.MethodHead, base+path, nil)
+			if err != nil {
+				t.Fatalf("build HEAD: %v", err)
+			}
+			request.Header.Set("X-Forwarded-Proto", "https")
+			client := &http.Client{Timeout: 5 * time.Second}
+			head, err := client.Do(request)
+			if err != nil {
+				t.Fatalf("HEAD %s: %v", path, err)
+			}
+			body, err := io.ReadAll(head.Body)
+			head.Body.Close()
+			if err != nil || head.StatusCode != http.StatusOK || len(body) != 0 {
+				t.Errorf("HEAD %s = %d with %d bytes (%v), want empty 200", path, head.StatusCode, len(body), err)
+			}
+			for _, name := range []string{
+				"Content-Type", "Content-Length", "ETag", "Cache-Control",
+				"Content-Security-Policy", "Strict-Transport-Security", "Cross-Origin-Resource-Policy",
+				"Permissions-Policy", "Referrer-Policy", "X-Content-Type-Options", "X-Frame-Options",
+			} {
+				if head.Header.Get(name) != response.Header.Get(name) {
+					t.Errorf("HEAD %s %s differs from GET", path, name)
 				}
-				seen[block.ID] = true
 			}
-			pages++
-			if envelope.Data.NextCursor == "" {
-				break
-			}
-			if pages > 10 {
-				t.Fatal("board cursor chain did not terminate")
-			}
-			path = "/api/board?cursor=" + envelope.Data.NextCursor
-		}
-		if pages < 2 || len(seen) == 0 {
-			t.Errorf("board walk = %d pages, %d blocks; the sample must exercise the cursor", pages, len(seen))
-		}
-	})
 
-	t.Run("a repeat visit revalidates the board to a 304", func(t *testing.T) {
-		visitor := session.On(t)
-		revisit := visitor.Navigate("/api/board")
-		if revisit.StatusCode != http.StatusNotModified || len(revisit.Body) != 0 {
-			t.Errorf("board revisit = %d with %d bytes, want an empty 304 from the replayed validator", revisit.StatusCode, len(revisit.Body))
-		}
-	})
+			revisit := visitor.Navigate(path)
+			if revisit.StatusCode != http.StatusNotModified || len(revisit.Body) != 0 {
+				t.Errorf("%s revisit = %d with %d bytes, want empty 304", id, revisit.StatusCode, len(revisit.Body))
+			}
+			if revisit.Header.Get("ETag") != etag || revisit.Header.Get("Cache-Control") != "no-cache" {
+				t.Errorf("%s revalidation lost cache identity", id)
+			}
+		})
+	}
 
-	t.Run("the reviews surface reads coherently", func(t *testing.T) {
-		visitor := session.On(t)
-		response := visitor.Navigate("/api/reviews")
-		if response.StatusCode != http.StatusOK {
-			t.Fatalf("GET /api/reviews = %d", response.StatusCode)
+	t.Run("the unavailable board issues no usable cursor", func(t *testing.T) {
+		const cursor = "unissued-cursor-sentinel"
+		response := session.On(t).Navigate("/api/board?cursor=" + cursor)
+		if response.StatusCode != http.StatusBadRequest {
+			t.Fatalf("unknown board cursor = %d, want 400", response.StatusCode)
 		}
-		var envelope struct {
-			Kind string `json:"kind"`
-			Data struct {
-				Aggregate struct {
-					Count     int    `json:"count"`
-					Histogram [5]int `json:"histogram"`
-				} `json:"aggregate"`
-				Reviews []struct {
-					Rating int `json:"rating"`
-				} `json:"reviews"`
-			} `json:"data"`
-		}
-		if err := json.Unmarshal(response.Body, &envelope); err != nil {
-			t.Fatalf("reviews payload does not decode: %v", err)
-		}
-		total := 0
-		for _, n := range envelope.Data.Aggregate.Histogram {
-			total += n
-		}
-		if envelope.Kind != "reviews/v1" || envelope.Data.Aggregate.Count != len(envelope.Data.Reviews) || total != envelope.Data.Aggregate.Count {
-			t.Errorf("reviews surface incoherent: %+v", envelope)
+		if bytes.Contains(response.Body, []byte(cursor)) {
+			t.Errorf("unknown cursor response echoes input: %s", response.Body)
 		}
 	})
 

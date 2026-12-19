@@ -214,10 +214,14 @@ const (
 	// shellBudget caps the document a navigation downloads, themed variant
 	// included. It is the first byte a visitor waits on.
 	shellBudget = 2 * 1024
-	// assetBudget caps any single content-addressed asset.
-	assetBudget = 48 * 1024
-	// bundleBudget caps the whole embedded bundle.
-	bundleBudget = 64 * 1024
+	// The portfolio is a new surface: grouped catalog, gallery and quote
+	// builder replace the placeholder. The measured largest asset is 107200
+	// bytes; 112 KiB leaves 6.5% room. No photograph or video is
+	// embedded. The shell's unchanged 2 KiB cap above is retained.
+	assetBudget = 112 * 1024
+	// The measured embedded bundle is 128151 bytes. 136 KiB leaves 8.0%
+	// working room, replacing the placeholder's 64 KiB cap for this feature.
+	bundleBudget = 136 * 1024
 )
 
 // TestBundleStaysInsideItsPerformanceBudget measures the real, built

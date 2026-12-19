@@ -58,6 +58,14 @@ spec:
           env:
             - name: PORT
               value: {{ .Values.service.port | quote }}
+            {{- if .Values.media.enabled }}
+            - name: MEDIA_ENABLED
+              value: "true"
+            - name: MEDIA_ROOT
+              value: /var/lib/lidersea/media
+            - name: MEDIA_MAX_CONCURRENT
+              value: {{ .Values.media.maxConcurrent | quote }}
+            {{- end }}
           ports:
             - name: http
               containerPort: {{ .Values.service.port }}
@@ -96,8 +104,19 @@ spec:
             # scratch path without making the immutable root filesystem writable.
             - name: tmp
               mountPath: /tmp
+            {{- if .Values.media.enabled }}
+            - name: media
+              mountPath: /var/lib/lidersea/media
+              readOnly: true
+            {{- end }}
       volumes:
         - name: tmp
           emptyDir:
             medium: Memory
             sizeLimit: 16Mi
+        {{- if .Values.media.enabled }}
+        - name: media
+          persistentVolumeClaim:
+            claimName: {{ .Values.media.existingClaim | quote }}
+            readOnly: true
+        {{- end }}

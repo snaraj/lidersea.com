@@ -75,9 +75,8 @@ type Config struct {
 	// Enabled reports whether the pipeline serves at all.
 	Enabled bool
 	// Root is the directory holding digest-addressed content:
-	// Root/<sha256>/<name>. Today this is a development path; in production
-	// it will be the platform storage layer's volume once that design lands
-	// (the chart deliberately mounts nothing yet).
+	// Root/<sha256>/<name>. The opt-in application chart references a
+	// platform-provisioned claim read-only; it never creates or populates it.
 	Root string
 	// MaxConcurrent bounds simultaneous media responses.
 	MaxConcurrent int

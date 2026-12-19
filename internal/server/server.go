@@ -48,6 +48,9 @@ func NewSite(assets fs.FS, cfg Config) (http.Handler, error) {
 	if err != nil {
 		return nil, fmt.Errorf("stamp themed shells: %w", err)
 	}
+	if err := stampMediaCapability(shells, cfg.Media.Enabled); err != nil {
+		return nil, err
+	}
 	// The ratings snapshot is decoded and validated here, once: an
 	// owner-edited data file that breaks any rule fails startup rather than
 	// putting a half-filled entry in front of a visitor, and no request ever

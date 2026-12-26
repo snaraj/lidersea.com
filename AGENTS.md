@@ -27,8 +27,8 @@ the owner. In order:
 
 ## Purpose and architecture
 
-lidersea.com is the web home of Lidersea — luxury yacht maintenance,
-customization, and detailing. It is a Svelte frontend embedded into a single
+lidersea.com presents LIDER SEA’s marine fiberglass repair, painting,
+refinishing and custom work. The Svelte frontend is embedded in a single
 dependency-free Go binary, shipped as a distroless multi-arch container plus
 a Helm chart, and deployed by digest onto a self-hosted Kubernetes platform.
 The origin speaks standard HTTP (RFC 9110/9111) only and is provider-neutral
@@ -71,11 +71,8 @@ in the same PR.
   the mock-browser harness; the ONE package filtered out of the coverage
   denominator.
 
-The "no media subsystem" line this section used to carry was about FRONTEND
-structures, and it holds in exactly that scope: `frontend/src/lib/media.ts` and
-`frontend/src/assets/` are naranjo.online structures that do not exist here,
-while `internal/media` above is this repository's own Go pipeline. Heavy media
-still never enters git, the bundle, the embed, the image, or a
+The frontend uses catalog metadata to request media from `internal/media`.
+Heavy media never enters git, the bundle, the embed, the image, or a
 ConfigMap/Secret.
 
 The portfolio shell presents reviewed business media and a local email quote
@@ -101,12 +98,7 @@ Numbered for citation, repo-scoped, none negotiable in code:
    with the ACTING agent's own signature — never a fixed lane — exactly
    matching its agent label from the roster in "Agent labels" below
    (`- Fable5` ↔ `fable5`, `- Sonnet5` ↔ `sonnet5`, `- Opus5` ↔ `opus5`,
-   `- 5.6 Sol` ↔ `5.6-sol`). The original single-signer rule (every agent
-   PR signed `- Fable5`, owner attribution decision 2026-08-10) is
-   superseded by the owner's model-tiering directive (2026-08-18), which
-   routes work across parallel Sonnet5/Opus5/5.6-Sol/Fable5 lanes by task
-   tier; merged precedent #53 (signed `- Sonnet5`, owner-merged the same
-   day) already follows the per-lane rule.
+   `- 5.6 Sol` ↔ `5.6-sol`).
 4. **Fail-closed doctrine — never weaken.** No security behavior may be
    made toggleable: no boolean, env var, build tag, or config field may
    silently disable signing, verification, probes, TLS, header policy, or
@@ -361,23 +353,17 @@ attested, and verified at admission (requirement 10).
 
 ## Sanctioned evolution
 
-The following are expected changes, and the suite is built to make them
-conscious edits, never fights:
-
-- Real content replacing the placeholder shell: components, routes, styles,
-  and copy for the actual Lidersea site. Content is not a contract — tests
-  pin structure and markers (the `data-static-fallback` marker, fixture
-  sentinels, non-empty labelled headings), so shipping real copy must not
-  break a handler or shell test.
+- When changing components, routes, styles or copy, preserve the shell
+  structure and markers checked by the tests (`data-static-fallback`,
+  fixture sentinels and non-empty labelled headings). Keep handler and
+  shell tests independent of the wording.
 - The remote-origin guard in `frontend/tests/experience.test.mjs` is scoped
   to the two shapes a remote origin can take: an absolute `https?://` URL,
   and a protocol-relative `//host` reference inside a string, attribute, or
-  `url()`. It previously rejected every `//` occurrence, which also outlawed
-  JavaScript line comments; the narrowing was the documented adjustment the
-  first real component required, and requirement 1 is unchanged in force.
-  Any further scoping is a conscious edit in the PR that needs it, never a
-  deletion — and any remote reference the site ever needs arrives as data
-  from this origin's own API, never as a literal in shell source.
+  `url()`. JavaScript line comments are allowed. Any change in scope
+  must be reviewed in the PR that needs it. Keep the guard in place.
+  Remote references must come from this origin's API as data and must
+  never appear as literals in shell source (requirement 1).
 - **Publishing a rating platform.** `internal/ratings/platforms.json` is the
   owner's data file and the ONLY place platform names, profile URLs, and
   captured values live. To publish one: read the rating and review count
@@ -400,13 +386,11 @@ conscious edits, never fights:
   increase the 136 KiB non-branding bundle cap. Heavy media
   (portfolio video, high-resolution photography, audio) never enters git, the
   bundle, the embed, the image, or a ConfigMap/Secret — it belongs to
-  dedicated platform storage. The SERVING half already exists as
-  `internal/media` and is the owner decision this line used to defer; what
-  stays an owner decision is turning it on, which needs the storage the
-  env-gated media directory points at. The chart now offers an opt-in,
-  read-only reference to the exact platform-owned `lidersea-com-media` claim;
-  it provisions no storage and keeps media disabled by default. Activation
-  still requires the reviewed platform storage and promotion boundaries.
+  dedicated platform storage. The `internal/media` handler requires a
+  configured media directory. The chart can mount the platform-owned
+  `lidersea-com-media` claim read-only. It provisions no storage and keeps
+  media disabled by default. Activation requires owner approval, reviewed
+  storage and the promotion checks in [Portfolio delivery](docs/portfolio.md).
 - CSP changes happen in lockstep: `securityHeaders` in
   `internal/server/server.go`, `testsupport.SiteContentSecurityPolicy`,
   and every pinned test value move in the same commit.
@@ -741,11 +725,7 @@ committer, on every outgoing commit — is exactly:
   by `grep ssh-ed25519`.** An agent commonly has more than one ed25519 key
   loaded (a signing key and, say, a deploy or push key). `grep` matches
   every one of them, so `key::$(ssh-add -L | grep ssh-ed25519)` expands to
-  several keys concatenated and Git is handed a malformed value. The
-  earlier form of this bullet used exactly that pipeline; it worked only
-  while a single key happened to be loaded, and it is not a local quirk —
-  a stranger cloning this repository with two ed25519 keys in their agent
-  hits the same failure.
+  a malformed multi-line value.
 
   Ask the forge which key is registered for signing, then take the ONE
   loaded key whose type-and-blob matches it exactly:
@@ -803,10 +783,8 @@ committer, on every outgoing commit — is exactly:
   scan cannot see" under Quality gates for the two things it deliberately does
   not cover.
 
-  The key was registered 2026-08-18; agent commits show `Verified` on
-  GitHub. Main-only merge enforcement (requirement 2) is what keeps the
-  owner's phone and other-machine merges unblocked — signing is a
-  commit-level property, not a branch-protection identity gate.
+  Verify that GitHub marks each agent commit `Verified`. A valid commit
+  signature does not grant merge authority (requirement 2).
 - Treat the Git index as public (requirement 11): no hostname, IP
   address, machine or account identifier, username, workspace path,
   token, or private operational fact enters any commit, message,
@@ -1101,12 +1079,8 @@ is required rather than defaulted:
 
 ## Frontend and UX floors
 
-Owner directives (2026-08-11) for both site repositories; each
-implements them independently — patterns may rhyme, but code, values,
-and tests re-derive per repository (requirement 5). The current
-placeholder shell predates these floors; they are the bar for every new
-or changed frontend surface, retrofitted by the rendering-lanes arc
-(issue #22):
+Apply these requirements to every new or changed frontend surface.
+Implement and test them independently in this repository (requirement 5).
 
 - **Design tokens only.** `styles.css` is a CSS custom-property token
   layer: palette and spacing live as tokens on `:root`, theme overrides
@@ -1126,7 +1100,7 @@ or changed frontend surface, retrofitted by the rendering-lanes arc
   never `100vh`; `@supports` fallbacks so layouts degrade gracefully;
   no horizontal body scroll at ≥ 320px (wide content scrolls inside its
   own container); `prefers-reduced-motion` respected; autoplaying
-  video, when it ever arrives, is `playsinline` and muted.
+  video must use `playsinline` and be muted.
 - **Rendering lanes, stage 2** (issue #22): `browser-smoke.yml` drives the
   SHIPPED binary — the Go server with the built bundle embedded, never a
   dev server — through Chromium, WebKit and Gecko at phone viewports,

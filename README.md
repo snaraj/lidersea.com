@@ -52,18 +52,11 @@ visitor and it is the edge's `max-age=31536000; includeSubDomains`, so
 this origin's own `max-age=31536000` is never what a browser is told.
 The two lifetimes are therefore identical — 365 days on each side — and
 the only difference a visitor can observe is the scope the edge adds;
-`preload` is absent. The edge response already clears the preload list's
-bar on lifetime and scope (`max-age=31536000` plus `includeSubDomains`),
-so what remains is the directive itself and a deliberate submission
-decision — effectively a one-way door, untaken. That is a deployment
-fact recorded here, not enforced by this repository.
+`preload` is absent. These edge settings are managed outside this
+repository.
 
-One zero-spend TLS boundary is worth keeping on record: a wildcard
-certificate covers exactly one label, so a first-level subdomain gets
-valid TLS from the apex wildcard while a deeper name such as
-`api.staging.lidersea.com` has no free TLS path — only Cloudflare's paid
-Advanced Certificate Manager reaches it, which requirement 1 rules out.
-Future names stay single-label.
+The deployment’s wildcard certificate covers one subdomain label. Keep
+hostnames within that scope to meet the zero-spend requirement.
 
 ## Development
 

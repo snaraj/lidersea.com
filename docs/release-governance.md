@@ -294,13 +294,9 @@ automation principal, or tenant access. An agent holding the owner's credentials
 has the owner's GitHub identity; these rules cannot distinguish that agent from
 an interactive owner. Agents still have no delegated merge authority.
 
-`Owner-PR-Updates` — one `update` rule on `~DEFAULT_BRANCH` whose sole
-bypass actor was the repository owner's numeric `User` ID in `pull_request`
-mode — was retired on 2026-09-22 by owner directive, so any device the owner
-merges from merges through the rules instead of around them. A restriction that has to be
-bypassed on every ordinary merge of a passing pull request protects nothing it
-is not equally in the way of, and it made the bypass list it needed
-indistinguishable, to a reader, from a bypass of the security checks.
+The `Owner-PR-Updates` ruleset was retired on 2026-09-22. Its `update`
+rule on `~DEFAULT_BRANCH` required a bypass for every ordinary merge.
+All merges must satisfy the active rules without a bypass.
 
 `Protect-Main` is now the one active repository-owned branch ruleset. It keeps
 every security check and signature requirement, denies force pushes and

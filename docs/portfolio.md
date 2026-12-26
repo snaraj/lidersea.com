@@ -1,58 +1,27 @@
 # Portfolio delivery
 
-The portfolio replaces the placeholder with actual LIDER SEA work. Its catalog
+The portfolio groups LIDER SEA photos and videos by type of work. Its catalog
 contains 79 photo references and three videos across 13 named galleries and
 eight standalone records. This is not a count of completed projects. The blue
 hull gallery is a collection of painting work; the Silverton gallery describes
 fiberglass access work for engine removal. Neither implies a verified
 before-and-after sequence or general mechanical engine service.
 
-## Design evidence
+## Browse the galleries
 
-Twenty local concepts explored photographic grids, editorial openings, service
-directories and workshop-led layouts. Three independent reviewers assessed all
-twenty: two inspected content, customer paths and CSS; one inspected every
-concept in desktop Safari. The rubric weighted work presentation/grouping 30%,
-visual craft 25%, contact clarity 20%, mobile/accessibility 15%, and truthful
-concise content 10%. Ratings are agent judgments, not customer research or
-measured conversion rates.
+Choose a work type to filter the gallery tiles. **All Work** clears the
+filter. When more than nine tiles match, select **View more work** to see
+the rest. Changing the filter collapses the list again.
 
-Round 1 advanced concepts 07, 20, 17, 16, 12 and 02. Those six were revised to
-keep calling and coverage visible on mobile, enlarge labels and bring gallery
-evidence forward. All six received desktop and 320/390/768px CSS viewport
-inspection in Safari. These narrow views were desktop iframe viewports, not
-physical phone tests. The equal mean of the three second-round ratings was:
+Open a tile and use **Previous** and **Next** to move through the gallery.
+Choose a thumbnail to jump to a photo. Galleries with videos also have
+numbered video buttons. The clips have no captions. **Close** or Escape
+stops playback and returns focus to the tile.
 
-| Concept | Direction | Score / 5 |
-| --- | --- | ---: |
-| 17 | The Portfolio Wall | 4.790 |
-| 07 | The Grid | 4.600 |
-| 16 | A Place for Every Project | 4.545 |
-| 20 | Simple, Seaworthy | 4.530 |
-| 02 | The Work Speaks | 4.523 |
-| 12 | At Your Marina | 4.467 |
-
-Concept 17 supplies the production direction: immediate photography, a compact
-service/contact rail, and solid caption panels on narrow screens. The original
-“whole job” wording was corrected because the evidence includes collections and
-single photographs. Shared prototype interaction testing also caught and fixed
-missing service options and Safari focus restoration after gallery dismissal.
-
-Round 3 exercised concepts 17, 07 and 16 through filtering, photo galleries,
-video playback, contextual quote completion and Escape/focus paths. Both
-regional phone destinations were inspected without placing calls. It caught a
-prototype video-cleanup gap, which was fixed and rechecked: closing stopped
-playback and removed Safari’s audio indicator. Quote category preselection and
-visible confirmation were also rechecked. Native UI observations do not replace
-the shipped-artifact, three-engine browser lane.
-
-The built production runtime was also inspected in native Safari with the
-prepared real media. Desktop and narrowed-window layouts, filtering, video
-playback and Escape cleanup, focus restoration and a synthetic email handoff
-passed. The narrowed production check used window resizing and page zoom;
-exact CSS widths were not measured. Category preselection was not established,
-and no call or email was sent. Precise 320px geometry remains the browser lane’s
-responsibility.
+Select **Ask about similar work** to include the gallery title in a quote
+request. Choose the type of work separately. **Remove reference** clears
+the title. If galleries are unavailable, use the quote form or phone links
+directly.
 
 ## Media boundary
 
@@ -85,12 +54,13 @@ ETag, so enabling storage cannot reuse a disabled document’s validator.
 
 ## Contact behavior
 
-The telephone links use the existing Maryland/Mid-Atlantic and Florida business
-numbers. The quote form validates locally and prepares an email addressed to
-the existing business inbox. The visitor reviews and sends it in their email
-application; the website does not claim delivery, submit an origin POST or
-persist visitor details. A prepared-message fallback supports visitors whose
-email application does not open.
+Use **Prepare email** to check the form and create a draft in the browser.
+Select **Open email app**, review the message, attach any photos and send
+it from the email app. If the app fails to open or drops information, use
+**Copy message** or select the prepared text and copy it manually.
+
+The form does not send a request to the origin or store visitor details.
+The regional phone links are available independently of the form.
 
 ## Deployment sequence
 
@@ -104,12 +74,11 @@ policy, edge/account evidence, signature and admission checks remain required.
 
 ## Measured build budgets
 
-The portfolio introduction in 0.1.50 added a new surface, so its budgets below
-were derived from that finished build rather than the old placeholder. The
-subsequent official-logo correction keeps these non-branding caps; its separate
-exact-artwork allowance and current measurements are in [Branding](branding.md). The static shell’s 2 KiB cap and App’s
-9,600-byte source cap remain unchanged. New components and catalog metadata each
-have explicit source caps, and the local-origin guard now visits every browser
+The table records the original portfolio build in 0.1.50. The non-branding
+caps still apply. [Branding](branding.md) lists the separate allowance for
+the official logo and the measurements with that logo. The static shell
+has a 2 KiB cap and App has a 9,600-byte source cap. Components and catalog
+metadata each have source caps. The local-origin guard checks every browser
 source file.
 
 | Surface | Previous cap | Measured bytes | New cap |

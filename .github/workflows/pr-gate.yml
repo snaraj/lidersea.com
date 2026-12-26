@@ -133,7 +133,7 @@ jobs:
         # exact run ID. The orchestrator re-derives the whole classification
         # from git before acting on it; the artifact only supplies the range.
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: transition-verdict
           path: ${{ runner.temp }}/transition-verdict.json
@@ -206,7 +206,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Set up Node
-        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: '24.22.1'
           check-latest: false
@@ -334,6 +334,7 @@ jobs:
         run: ./scripts/ci/chart-egress-pin.sh
       - name: Chart version must match VERSION
         run: |
+          set -o pipefail
           IFS= read -r version < VERSION
           chart_version="$(awk '/^version:/{print $2; exit}' chart/Chart.yaml)"
           app_version="$(awk '/^appVersion:/{gsub(/"/,"",$2); print $2; exit}' chart/Chart.yaml)"
@@ -352,7 +353,7 @@ jobs:
           # reference must still carry it, or the tag has replaced the thing
           # it was only ever allowed to accompany.
           helm template smoke chart --kube-version v1.36.0 \
-            | grep -Eq '^ +image: "ghcr\.io/snaraj/[a-z-]+:v[0-9]+\.[0-9]+\.[0-9]+@sha256:[0-9a-f]{64}"$'
+            | grep -E '^ +image: "ghcr\.io/snaraj/[a-z-]+:v[0-9]+\.[0-9]+\.[0-9]+@sha256:[0-9a-f]{64}"$' >/dev/null
 
   container:
     # Pull requests only, for the same reason browser-smoke.yml states in its

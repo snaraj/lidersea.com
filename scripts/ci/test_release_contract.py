@@ -6897,6 +6897,25 @@ node() { printf '%s\\n' "$REPORT"; return "$NODE_STATUS"; }'''
 
 
 class WorkflowStructureTests(unittest.TestCase):
+    def test_chart_version_requires_a_matching_image_and_a_successful_render(self):
+        block = PublicationShellTransactionTests.workflow_run_block(
+            ROOT / ".github/workflows/pr-gate.yml", "Chart version must match VERSION"
+        )
+        version = (ROOT / "VERSION").read_text().strip()
+        image = f'    image: "ghcr.io/snaraj/lidersea-com:v{version}@sha256:{"a" * 64}"'
+        stub = 'helm() { echo "$RENDER"; return "$HELM_STATUS"; }\n'
+        for output, status in ((image, 0), ("no image", 0), (image, 7)):
+            with self.subTest(output=output, status=status):
+                result = subprocess.run(
+                    [ExistingImageShellPathTests.bash_executable(), "-e", "-c", stub + block],
+                    cwd=ROOT, capture_output=True, text=True, timeout=10,
+                    env={"PATH": os.environ["PATH"], "RENDER": output, "HELM_STATUS": str(status)},
+                )
+                if output == image and status == 0:
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                else:
+                    self.assertNotEqual(result.returncode, 0, result.stdout)
+
     PINNED_ACTION_SHA = "bcd2ba49218906704ab6c1aa796996da409d3eb1"
 
     @staticmethod

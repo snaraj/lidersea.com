@@ -7,6 +7,13 @@ Git, image, and GitHub Release tags use the exact plain `vX.Y.Z` form.
 
 ## [Unreleased]
 
+## [0.1.52] - 2026-12-26
+
+### Changed
+
+- Update CodeQL initialization and analysis to 4.39.7, Node setup to 7.1.0 and the transition verdict uploader to 7.0.2.
+- Read workflow check output to completion and fail the chart version check if rendering fails after a matching image line.
+
 ## [0.1.51] - 2026-12-18
 
 ### Fixed

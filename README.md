@@ -1,14 +1,17 @@
 # LIDER SEA
 
-[LIDER SEA](https://lidersea.com) repairs, refinishes and paints fiberglass boats.
+LIDER SEA repairs, refinishes and paints fiberglass boats.
 The team serves Maryland’s Eastern Shore, the Mid-Atlantic and Florida.
-The portfolio groups photographs and films by type of work so a boat owner
-can show the team which finish or repair they have in mind.
+The [public site](https://lidersea.com) currently shows a holding page.
 
-Open a gallery and choose **Ask about similar work** to include its title
+The portfolio in this repository groups photographs and films by type
+of work so a boat owner can show the team which finish they have in mind.
+
+In the portfolio, open a gallery and choose **Ask about similar work** to include its title
 in a quote request. Select the work type separately. **Prepare email** builds
 a draft in the browser. Choose **Open email app**, review the message,
-attach photos and send it there. If the app doesn't open, copy the message or use a regional phone link.
+attach photos and send it there. If the app doesn't open, copy the
+message or use a regional phone link.
 The form sends no contact details to the site.
 
 ## How it works

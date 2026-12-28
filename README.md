@@ -1,11 +1,25 @@
+<div align="center">
+
+<img src="frontend/src/branding/lidersea-logo.png" width="360" alt="">
+
 # LIDER SEA
 
-LIDER SEA repairs, refinishes and paints fiberglass boats.
-The team serves Maryland’s Eastern Shore, the Mid-Atlantic and Florida.
-The [public site](https://lidersea.com) currently shows a holding page.
+Fiberglass boat repair, refinishing and painting on the East Coast.
 
-The portfolio in this repository groups photographs and films by type
-of work so a boat owner can show the team which finish they have in mind.
+**[Portfolio build](docs/portfolio.md)** · [Media delivery](#media) · [Brand artwork](docs/branding.md) · [Public site](https://lidersea.com)
+
+</div>
+
+The team serves Maryland’s Eastern Shore, the Mid-Atlantic and Florida.
+The public site currently shows a holding page. In the portfolio build,
+a boat owner can use a gallery as a reference when requesting a quote.
+
+```mermaid
+flowchart LR
+    A[Gallery] -->|Reference| B[Quote draft]
+    B --> C[Review in email app]
+    B --> D[Copy message]
+```
 
 In the portfolio, open a gallery and choose **Ask about similar work** to include its title
 in a quote request. Select the work type separately. **Prepare email** builds
@@ -47,7 +61,9 @@ for the embedded application and browser checks.
 [Security](SECURITY.md). A release identifies a build. Gallery availability
 depends on the site's media configuration.
 
-## License
+<a id="license"></a>
+
+## Rights and attribution
 
 The [MIT license](LICENSE) covers the code. All rights reserved for site
 text, images, video, audio and branding.
